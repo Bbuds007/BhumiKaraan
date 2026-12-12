@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BhumiKaraan — Tarot, World Astrology &amp; Bhagavad Gita Oracle</title>
+
+  <!-- Google Fonts: Cinzel for sacred headings, Inter for crisp body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            navyDeep: '#060B1E',
+            midnight: '#0B132B',
+            cosmic: '#1C1036',
+            cosmicMid: '#2E1760',
+            cosmicLight: '#4B2389',
+            gold: '#D4AF37',
+            goldBright: '#F5C542',
+            goldLight: '#F3E5AB',
+            whiteGold: '#FFF5D6',
+            ivoryMuted: '#C7C1D9'
+          },
+          boxShadow: {
+            'gold-glow': '0 0 24px rgba(245, 197, 66, 0.25)',
+            'cosmic-card': '0 12px 40px rgba(4, 6, 20, 0.72)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #060B1E;
+      color: #FFF5D6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Deep cosmic nebula background behind animated starfield */
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 15%, rgba(75, 35, 137, 0.42), transparent 65%),
+        radial-gradient(ellipse 65% 55% at 85% 20%, rgba(30, 58, 138, 0.35), transparent 65%),
+        radial-gradient(ellipse 75% 60% at 50% 90%, rgba(46, 23, 96, 0.55), transparent 70%),
+        linear-gradient(180deg, #060B1E 0%, #0B132B 45%, #120B26 100%);
+    }
+
+    #starfieldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphic Cosmic Panels */
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(28, 16, 54, 0.76) 0%, rgba(11, 19, 43, 0.84) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 229, 171, 0.2);
+      box-shadow: 0 12px 40px rgba(4, 6, 20, 0.65);
+    }
+
+    .cosmic-input {
+      background: rgba(6, 11, 30, 0.78);
+      border: 1px solid rgba(243, 229, 171, 0.24);
+      color: #FFF5D6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cosmic-input:focus {
+      outline: none;
+      border-color: #F5C542;
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.16);
+    }
+
+    .cosmic-input::placeholder {
+      color: rgba(199, 193, 217, 0.48);
+    }
+
+    /* Gold Radiant Primary Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5C542 50%, #F3E5AB 100%);
+      color: #0B132B;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 24px rgba(245, 197, 66, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(245, 197, 66, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      filter: brightness(1.05);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.35);
+    }
+
+    /* Slowly rotating sacred mandala */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 48s linear infinite;
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-spin-reverse {
+      animation: spinReverse 64s linear infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    .animate-float-gentle {
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    @keyframes twinklePulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .animate-twinkle {
+      animation: twinklePulse 2.8s ease-in-out infinite;
+    }
+
+    /* 3D Tarot Card Flip & Physical Shuffle */
+    .tarot-scene {
+      perspective: 1100px;
+      aspect-ratio: 2 / 3.25;
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .tarot-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.23, 1, 0.32, 1);
+      border-radius: 0.85rem;
+    }
+
+    .tarot-scene:hover:not(.is-flipped):not(.is-disabled) .tarot-card-inner {
+      transform: translateY(-8px) rotateX(6deg);
+    }
+
+    .tarot-scene.is-flipped .tarot-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.85rem;
+      overflow: hidden;
+    }
+
+    /* Authentic Gilded Tarot Back */
+    .tarot-back {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(75, 35, 137, 0.7) 0%, rgba(16, 12, 42, 0.96) 68%, #060B1E 100%);
+      border: 1.5px solid rgba(245, 197, 66, 0.65);
+      box-shadow: 0 10px 26px rgba(3, 5, 18, 0.78), inset 0 0 18px rgba(245, 197, 66, 0.14);
+    }
+
+    /* Shimmer sweep on hover */
+    .tarot-back::after {
+      content: '';
+      position: absolute;
+      inset: -120%;
+      background: linear-gradient(115deg, transparent 40%, rgba(255, 245, 214, 0.18) 50%, transparent 60%);
+      transform: translateX(-60%);
+      transition: transform 0.7s ease;
+      pointer-events: none;
+    }
+
+    .tarot-scene:hover:not(.is-flipped) .tarot-back::after {
+      transform: translateX(65%);
+    }
+
+    /* Authentic Gilded Tarot Front */
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(170deg, #1E113B 0%, #0D1633 55%, #160D2E 100%);
+      border: 2px solid #F5C542;
+      box-shadow: 0 0 28px rgba(245, 197, 66, 0.34), inset 0 0 20px rgba(245, 197, 66, 0.12);
+    }
+
+    /* Physical Gather & Riffle Shuffle Classes */
+    .tarot-scene.shuffling-gather {
+      opacity: 0.85;
+      z-index: 20;
+    }
+
+    @keyframes riffleShake {
+      0% { transform: translate(var(--gx, 0px), var(--gy, 0px)) rotate(0deg); }
+      25% { transform: translate(calc(var(--gx, 0px) + var(--rx, 14px)), calc(var(--gy, 0px) - 6px)) rotate(var(--rrot, 6deg)); }
+      50% { transform: translate(calc(var(--gx, 0px) - var(--rx, 14px)), calc(var(--gy, 0px) + 5px)) rotate(calc(var(--rrot, 6deg) * -1)); }
+      75% { transform: translate(calc(var(--gx, 0px) + 6px), calc(var(--gy, 0px) - 3px)) rotate(2deg); }
+      100% { transform: translate(var(--gx, 0px), var(--gy, 0px)) rotate(0deg); }
+    }
+
+    .tarot-scene.shuffling-riffle {
+      animation: riffleShake 0.42s ease-in-out 2;
+    }
+
+    /* Smooth section fade-in */
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUpIn 0.45s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060B1E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 197, 66, 0.65);
+    }
+
+    /* Clean Printable / Save-as-PDF Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .cosmic-bg,
+      #starfieldCanvas,
+      header,
+      nav,
+      footer,
+      #toastContainer,
+      #upgradeModal,
+      #savedReadingsModal,
+      #followUpForm,
+      .no-print {
+        display: none !important;
+      }
+      #step3Section {
+        display: block !important;
+      }
+      .glass-panel,
+      #step3Section > div {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      #step3Section * {
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+        background-image: none !important;
+      }
+      #chatMessages {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-goldBright/30 selection:text-whiteGold">
+
+  <!-- Deep Cosmic Nebula & Animated Starfield -->
+  <div class="cosmic-bg" aria-hidden="true"></div>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-goldLight/15 bg-navyDeep/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="goToStep(1)" class="flex items-center gap-3 text-left group cursor-pointer">
+        <div class="w-10 h-10 rounded-full border border-goldBright/60 bg-gradient-to-br from-cosmicMid to-navyDeep flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition shrink-0">
+          <svg class="w-6 h-6 text-goldBright" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="18" cy="18" r="14" stroke-opacity="0.7" />
+            <polygon points="18,4 21.5,14.5 32,18 21.5,21.5 18,32 14.5,21.5 4,18 14.5,14.5" fill="rgba(245,197,66,0.2)" />
+            <circle cx="18" cy="18" r="3" fill="#F5C542" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-base sm:text-lg font-bold tracking-[0.14em] text-whiteGold leading-none">BHUMIKARAAN</div>
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-goldLight/80 mt-1">Tarot • Gita • World Astrology • Personality</div>
+        </div>
+      </button>
+
+      <!-- Right Controls: Saved Archive + Freemium Quota Badge + New Reading -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="savedReadingsBtn"
+          type="button"
+          onclick="openSavedReadingsModal()"
+          class="px-3 py-1.5 rounded-full border border-goldLight/30 bg-midnight/80 hover:bg-cosmicMid text-xs font-medium text-goldLight hover:text-whiteGold flex items-center gap-1.5 transition cursor-pointer"
+          title="View your saved readings & chats"
+        >
+          <span>📜</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="px-1.5 py-0.5 rounded-full bg-goldBright/20 text-goldBright text-[10px] font-bold">0</span>
+        </button>
+        <button
+          id="planStatusBadge"
+          type="button"
+          onclick="openUpgradeModal()"
+          class="px-3 py-1.5 rounded-full border border-goldBright/45 bg-cosmicMid/75 hover:bg-cosmicLight text-xs font-medium text-whiteGold flex items-center gap-1.5 transition cursor-pointer"
+        >
+          <span class="text-goldBright">✦</span>
+          <span id="planStatusText">3/3 Free Left</span>
+        </button>
+        <button
+          id="navNewReadingBtn"
+          type="button"
+          onclick="resetReading()"
+          class="hidden px-3 py-1.5 rounded-full border border-goldLight/25 bg-midnight/80 hover:bg-cosmic text-xs text-ivoryMuted hover:text-whiteGold transition cursor-pointer"
+        >
+          ✦ New Reading
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Step Progress Indicator -->
+  <nav aria-label="Reading steps" class="max-w-3xl mx-auto px-4 pt-6 pb-2">
+    <div class="flex items-center justify-center gap-2 sm:gap-4 text-xs">
+      <button type="button" onclick="goToStep(1)" id="stepPill1" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldBright/70 bg-cosmicMid/85 text-whiteGold font-medium transition cursor-pointer">
+        <span class="w-5 h-5 rounded-full bg-goldBright text-navyDeep font-bold flex items-center justify-center text-[11px]">1</span>
+        <span>Birth &amp; Question</span>
+      </button>
+      <div class="w-6 sm:w-12 h-px bg-goldLight/25"></div>
+      <button type="button" onclick="if(state.question && state.birthDate) goToStep(2)" id="stepPill2" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldLight/20 bg-midnight/60 text-ivoryMuted transition cursor-pointer">
+        <span class="w-5 h-5 rounded-full bg-cosmicMid text-goldLight font-bold flex items-center justify-center text-[11px]">2</span>
+        <span>Draw Tarot</span>
+      </button>
+      <div class="w-6 sm:w-12 h-px bg-goldLight/25"></div>
+      <div id="stepPill3" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldLight/20 bg-midnight/60 text-ivoryMuted transition">
+        <span class="w-5 h-5 rounded-full bg-cosmicMid text-goldLight font-bold flex items-center justify-center text-[11px]">3</span>
+        <span>Oracle &amp; Gita</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-16">
+
+    <!-- =================================================================== -->
+    <!-- STEP 1: BIRTH DETAILS, WORLD ASTROLOGY, PERSONALITY TEST & QUESTION -->
+    <!-- =================================================================== -->
+    <section id="step1Section" class="space-y-6 fade-up">
+      <!-- Hero Banner with Rotating Sacred Cosmic Mandala -->
+      <div class="relative text-center py-6 sm:py-8 overflow-hidden rounded-2xl">
+        <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 opacity-[0.13] pointer-events-none animate-spin-slow text-goldBright" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8">
+          <circle cx="100" cy="100" r="92" stroke-dasharray="4 4" />
+          <circle cx="100" cy="100" r="72" />
+          <circle cx="100" cy="100" r="46" stroke-dasharray="2 3" />
+          <polygon points="100,10 124,76 190,100 124,124 100,190 76,124 10,100 76,76" />
+          <polygon points="100,28 150,150 50,150" />
+          <polygon points="100,172 150,50 50,50" />
+        </svg>
+
+        <div class="relative z-10 max-w-2xl mx-auto space-y-3 px-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-goldBright/35 bg-cosmicMid/60 text-[11px] uppercase tracking-[0.2em] text-goldBright font-medium">
+            ✦ Cosmic Guidance &amp; Eternal Dharma ✦
+          </div>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold text-whiteGold tracking-wide leading-tight">
+            ALIGN YOUR STARS, CARDS &amp;<br class="hidden sm:inline" /> BHAGAVAD GITA WISDOM
+          </h1>
+          <p class="text-xs sm:text-sm text-ivoryMuted leading-relaxed">
+            Enter your birth details to unlock your Vedic, Western, Egyptian, Greek &amp; Chinese astrology, discover your 5-axis personality type, draw from the sacred Tarot deck, and ask any question.
+          </p>
+        </div>
+      </div>
+
+      <!-- Birth Details & Form Panel -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Name -->
+          <div class="space-y-1.5">
+            <label for="seekerName" class="block text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold">Your Name (Optional)</label>
+            <input id="seekerName" type="text" placeholder="e.g., Bhumi" class="cosmic-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+
+          <!-- Birth Date -->
+          <div class="space-y-1.5">
+            <label for="birthDate" class="block text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold">Date of Birth <span class="text-goldBright">*</span></label>
+            <input id="birthDate" type="date" onchange="updateLiveAstrology()" class="cosmic-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+
+          <!-- Birth Time -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="birthTime" class="block text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold">Time of Birth (For Exact Lagna)</label>
+              <label class="inline-flex items-center gap-1.5 text-xs text-ivoryMuted cursor-pointer">
+                <input id="unknownTime" type="checkbox" onchange="handleUnknownTimeToggle()" class="rounded accent-goldBright cursor-pointer" />
+                <span>Unknown</span>
+              </label>
+            </div>
+            <input id="birthTime" type="time" value="12:00" onchange="updateLiveAstrology()" class="cosmic-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+
+          <!-- Birth Place -->
+          <div class="space-y-1.5">
+            <label for="birthPlace" class="block text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold">Place of Birth (City, Country) <span class="text-goldBright">*</span></label>
+            <input id="birthPlace" type="text" placeholder="e.g., Navi Mumbai, India" oninput="updateLiveAstrology()" class="cosmic-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+        </div>
+
+        <!-- LIVE COSMIC KUNDALI & WORLD ASTROLOGY PREVIEW -->
+        <div id="liveAstroPreview" class="hidden rounded-xl border border-goldBright/30 bg-midnight/75 p-4 sm:p-5 space-y-4 fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-goldLight/15 pb-2.5">
+            <span class="text-xs uppercase tracking-[0.16em] text-goldBright font-semibold">✦ Live Cosmic Kundali Preview</span>
+            <span id="previewLocationMeta" class="text-[11px] text-ivoryMuted bg-cosmic/80 px-2.5 py-1 rounded-full border border-goldLight/15"></span>
+          </div>
+
+          <!-- Row 1: Western + Vedic Core -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-cosmic/60 border border-goldLight/15 p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-cosmicMid/90 border border-goldBright/40 flex items-center justify-center text-lg shrink-0" id="prevWestGlyph">☉</div>
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-ivoryMuted">Western (Tropical) Sun</div>
+                <div id="prevWestSign" class="font-serif text-sm sm:text-base font-bold text-whiteGold"></div>
+                <div id="prevWestMeta" class="text-[11px] text-goldLight/80 mt-0.5"></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-cosmic/60 border border-goldLight/15 p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-cosmicMid/90 border border-goldBright/40 flex items-center justify-center text-lg shrink-0" id="prevVedicGlyph">☀</div>
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-ivoryMuted">Vedic Surya Rashi (Sidereal)</div>
+                <div id="prevVedicSign" class="font-serif text-sm sm:text-base font-bold text-whiteGold"></div>
+                <div id="prevVedicMeta" class="text-[11px] text-goldLight/80 mt-0.5"></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-cosmic/60 border border-goldLight/15 p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-cosmicMid/90 border border-goldBright/40 flex items-center justify-center text-lg shrink-0">☽</div>
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-ivoryMuted">Chandra Rashi &amp; Nakshatra</div>
+                <div id="prevMoonSign" class="font-serif text-sm sm:text-base font-bold text-whiteGold"></div>
+                <div id="prevMoonMeta" class="text-[11px] text-goldLight/80 mt-0.5"></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-cosmic/60 border border-goldLight/15 p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-cosmicMid/90 border border-goldBright/40 flex items-center justify-center text-lg shrink-0">⬆</div>
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-ivoryMuted">Lagna (Vedic Ascendant)</div>
+                <div id="prevLagnaSign" class="font-serif text-sm sm:text-base font-bold text-whiteGold"></div>
+                <div id="prevLagnaMeta" class="text-[11px] text-goldLight/80 mt-0.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Egyptian, Greek & Chinese Astrology -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl bg-navyDeep/75 border border-goldLight/15 p-3">
+              <div class="text-[10px] uppercase tracking-wider text-goldBright/85">☥ Egyptian Sign</div>
+              <div id="prevEgyptSign" class="font-serif text-sm font-bold text-whiteGold mt-0.5"></div>
+              <div id="prevEgyptMeta" class="text-[11px] text-ivoryMuted mt-0.5 leading-snug"></div>
+            </div>
+            <div class="rounded-xl bg-navyDeep/75 border border-goldLight/15 p-3">
+              <div class="text-[10px] uppercase tracking-wider text-goldBright/85">⚡ Greek Patron</div>
+              <div id="prevGreekSign" class="font-serif text-sm font-bold text-whiteGold mt-0.5"></div>
+              <div id="prevGreekMeta" class="text-[11px] text-ivoryMuted mt-0.5 leading-snug"></div>
+            </div>
+            <div class="rounded-xl bg-navyDeep/75 border border-goldLight/15 p-3">
+              <div class="text-[10px] uppercase tracking-wider text-goldBright/85">☯ Chinese Zodiac</div>
+              <div id="prevChineseSign" class="font-serif text-sm font-bold text-whiteGold mt-0.5"></div>
+              <div id="prevChineseMeta" class="text-[11px] text-ivoryMuted mt-0.5 leading-snug"></div>
+            </div>
+          </div>
+
+          <p class="text-[10px] text-ivoryMuted/75">
+            * Calculated in real time using Lahiri Chitrapaksha Ayanamsa (Vedic), Tropical Ephemeris (Western &amp; Greek), Kemetic calendar (Egyptian), and Sexagenary cycle (Chinese).
+          </p>
+        </div>
+
+        <!-- Interactive 20-Item Psychometric Personality Test & Type Selector -->
+        <div id="personalityPanel" class="rounded-xl border border-goldLight/25 bg-midnight/65 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-goldBright font-semibold">✦ Psychometric Personality Test (16 Types + A/T)</span>
+              <p class="text-xs text-ivoryMuted mt-0.5">Take our 20-statement Agree/Disagree test for accurate trait percentages, or select your known type.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                id="toggleQuizBtn"
+                type="button"
+                onclick="togglePersonalityQuiz()"
+                class="px-3.5 py-2 rounded-xl border border-goldBright/50 bg-cosmicMid/80 hover:bg-cosmicLight text-xs text-whiteGold font-medium transition cursor-pointer"
+              >
+                Take 20-Item Test
+              </button>
+              <select
+                id="personalityQuickSelect"
+                onchange="handleManualPersonalitySelect(this.value)"
+                aria-label="Select your personality type"
+                class="cosmic-input px-3 py-2 rounded-xl text-xs cursor-pointer"
+              >
+                <option value="">Know your type?</option>
+                <option value="INFJ">INFJ — Advocate / Mystic Seer</option>
+                <option value="INTJ">INTJ — Architect / Cosmic Strategist</option>
+                <option value="INFP">INFP — Mediator / Soulful Alchemist</option>
+                <option value="INTP">INTP — Logician / Astral Sage</option>
+                <option value="ENFJ">ENFJ — Protagonist / Radiant Mentor</option>
+                <option value="ENTJ">ENTJ — Commander / Sovereign Visionary</option>
+                <option value="ENFP">ENFP — Campaigner / Luminary Dreamer</option>
+                <option value="ENTP">ENTP — Debater / Celestial Catalyst</option>
+                <option value="ISFJ">ISFJ — Defender / Devoted Protector</option>
+                <option value="ISTJ">ISTJ — Logistician / Steadfast Guardian</option>
+                <option value="ESFJ">ESFJ — Consul / Harmonious Host</option>
+                <option value="ESTJ">ESTJ — Executive / Dharmic Architect</option>
+                <option value="ISFP">ISFP — Adventurer / Ethereal Creator</option>
+                <option value="ISTP">ISTP — Virtuoso / Quiet Artisan</option>
+                <option value="ESFP">ESFP — Entertainer / Vibrant Muse</option>
+                <option value="ESTP">ESTP — Entrepreneur / Bold Trailblazer</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Personality Result Badge + 5-Axis Trait Breakdown -->
+          <div id="personalityResultCard" class="hidden rounded-xl border border-goldBright/50 bg-gradient-to-br from-cosmicMid/85 via-navyDeep/95 to-cosmic/85 p-4 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="personalityResultCode" class="px-3 py-1.5 rounded-lg bg-goldBright/20 border border-goldBright/60 font-serif text-base text-goldBright font-bold shrink-0">INTP-A</div>
+                <div class="min-w-0">
+                  <div id="personalityResultTitle" class="font-serif text-sm sm:text-base text-whiteGold font-semibold truncate">The Logician • Astral Sage</div>
+                  <div id="personalityResultDesc" class="text-xs text-ivoryMuted leading-relaxed"></div>
+                </div>
+              </div>
+              <button type="button" onclick="clearPersonality()" class="self-start sm:self-center text-[11px] text-goldLight/80 hover:text-goldBright underline shrink-0 cursor-pointer">
+                Retake / Clear
+              </button>
+            </div>
+            <!-- 5-Axis Trait Percentage Bars (populated when 20-item test is completed) -->
+            <div id="personalityTraitBars" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 pt-3 border-t border-goldLight/15"></div>
+          </div>
+
+          <!-- Expandable 20-Statement Psychometric Likert Test (4 Pages of 5) -->
+          <div id="personalityQuizContainer" class="hidden space-y-4 pt-3 border-t border-goldLight/15">
+            <div class="flex items-center justify-between gap-3">
+              <span id="quizPageLabel" class="text-xs font-semibold text-goldBright">Part 1 of 4</span>
+              <span id="quizProgressLabel" class="text-xs text-ivoryMuted">0 of 20 answered</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-midnight/90 overflow-hidden border border-goldLight/15">
+              <div id="quizProgressBar" class="h-full bg-gradient-to-r from-gold to-goldBright transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <div id="personalityQuizQuestions" class="space-y-3"></div>
+
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <button
+                id="quizPrevBtn"
+                type="button"
+                onclick="changeQuizPage(-1)"
+                class="px-3.5 py-2 rounded-xl border border-goldLight/25 bg-midnight/70 hover:bg-cosmic text-xs text-ivoryMuted transition cursor-pointer disabled:opacity-40"
+              >
+                ← Previous
+              </button>
+              <div class="flex items-center gap-2">
+                <button
+                  id="quizNextBtn"
+                  type="button"
+                  onclick="changeQuizPage(1)"
+                  class="px-4 py-2 rounded-xl border border-goldBright/50 bg-cosmicMid hover:bg-cosmicLight text-xs text-whiteGold font-medium transition cursor-pointer"
+                >
+                  Next Part →
+                </button>
+                <button
+                  id="completeQuizBtn"
+                  type="button"
+                  onclick="completePersonalityQuiz()"
+                  disabled
+                  class="hidden btn-gold px-4 py-2 rounded-xl text-xs cursor-pointer"
+                >
+                  Calculate Accurate Type ✦
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spread Selector -->
+        <div class="space-y-2">
+          <span class="block text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold">Choose Your Tarot Spread</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              id="spreadBtn3"
+              type="button"
+              onclick="selectSpread(3)"
+              class="text-left p-4 rounded-xl border-2 border-goldBright bg-cosmicMid/75 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-sm font-bold text-whiteGold">3-CARD DHARMA SPREAD</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-goldBright/20 text-goldBright font-semibold">Recommended</span>
+              </div>
+              <p class="text-xs text-ivoryMuted mt-1">Past / Karma • Present / Dharma • Future / Path</p>
+            </button>
+
+            <button
+              id="spreadBtn1"
+              type="button"
+              onclick="selectSpread(1)"
+              class="text-left p-4 rounded-xl border border-goldLight/20 bg-midnight/60 hover:border-goldLight/50 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-sm font-bold text-whiteGold">1-CARD DAILY INSIGHT</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-cosmicLight/60 text-goldLight font-semibold">Focused</span>
+              </div>
+              <p class="text-xs text-ivoryMuted mt-1">A single clear archetype for immediate clarity</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Input -->
+        <div class="space-y-2">
+          <label for="seekerQuestion" class="block text-[11px] uppercase tracking-wider text-goldLight/90 font-semibold">Ask Your Question <span class="text-goldBright">*</span></label>
+          <textarea
+            id="seekerQuestion"
+            rows="3"
+            placeholder="Ask anything about career, love, personality, spiritual purpose, a difficult decision, or inner peace..."
+            class="cosmic-input w-full px-4 py-3 rounded-xl text-sm resize-none"
+          ></textarea>
+          <!-- Sample Question Chips -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="fillSampleQuestion('What career path aligns best with my true Dharma and strengths right now?')" class="px-3 py-1.5 rounded-full border border-goldLight/20 bg-cosmic/70 hover:border-goldBright/60 text-[11px] text-ivoryMuted hover:text-whiteGold transition cursor-pointer">
+              Career &amp; Dharma
+            </button>
+            <button type="button" onclick="fillSampleQuestion('What should I understand about my relationships and emotional boundaries right now?')" class="px-3 py-1.5 rounded-full border border-goldLight/20 bg-cosmic/70 hover:border-goldBright/60 text-[11px] text-ivoryMuted hover:text-whiteGold transition cursor-pointer">
+              Love &amp; Harmony
+            </button>
+            <button type="button" onclick="fillSampleQuestion('What inner lesson is the universe asking me to master in this chapter of my life?')" class="px-3 py-1.5 rounded-full border border-goldLight/20 bg-cosmic/70 hover:border-goldBright/60 text-[11px] text-ivoryMuted hover:text-whiteGold transition cursor-pointer">
+              Spiritual Growth
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <button
+          type="button"
+          onclick="proceedToTarotDeck()"
+          class="btn-gold w-full py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Enter the Sacred Tarot Deck</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 2: INTERACTIVE GILDED 3D TAROT DECK & SHUFFLE                  -->
+    <!-- =================================================================== -->
+    <section id="step2Section" class="hidden space-y-6 fade-up">
+      <div class="glass-panel rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-goldLight/15 pb-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-goldBright font-semibold">Step 2 • Focus on Your Question</div>
+            <h2 id="drawInstructionTitle" class="font-serif text-xl sm:text-2xl font-bold text-whiteGold mt-1">DRAW 3 CARDS FROM THE COSMIC DECK</h2>
+            <p id="drawQuestionDisplay" class="text-xs sm:text-sm text-ivoryMuted italic mt-1"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="shuffleDeckBtn"
+              type="button"
+              onclick="shuffleVisualDeck()"
+              class="px-4 py-2 rounded-xl border border-goldBright/55 bg-cosmicMid hover:bg-cosmicLight text-xs font-semibold text-whiteGold transition cursor-pointer"
+            >
+              ✦ Shuffle Deck
+            </button>
+            <button
+              type="button"
+              onclick="goToStep(1)"
+              class="px-3.5 py-2 rounded-xl border border-goldLight/25 bg-midnight/75 hover:bg-cosmic text-xs text-ivoryMuted transition cursor-pointer"
+            >
+              Edit Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Card Slots -->
+        <div id="selectedSlotsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <!-- Reveal Reading CTA (appears once required cards are selected) -->
+        <div id="revealReadingBar" class="hidden text-center pt-1 fade-up">
+          <button
+            type="button"
+            onclick="generateFullReading()"
+            class="btn-gold px-7 py-3.5 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>✦ Reveal BhumiKaraan Reading &amp; Gita Wisdom</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <!-- 12-Card Interactive Deck Grid -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="uppercase tracking-widest text-ivoryMuted">Tap cards that call to your intuition</span>
+            <span id="drawCounterLabel" class="font-semibold text-goldBright">0 / 3 Selected</span>
+          </div>
+          <div id="tarotDeckGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4 relative"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LOADING OVERLAY BETWEEN STEP 2 & STEP 3                             -->
+    <!-- =================================================================== -->
+    <section id="loadingSection" class="hidden py-16 text-center fade-up">
+      <div class="glass-panel max-w-md mx-auto rounded-2xl p-8 space-y-4">
+        <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+          <svg class="w-20 h-20 text-goldBright animate-spin-slow" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="40" cy="40" r="34" stroke-dasharray="6 5" />
+            <polygon points="40,8 48,32 72,40 48,48 40,72 32,48 8,40 32,32" fill="rgba(245,197,66,0.18)" />
+          </svg>
+          <span class="absolute text-xl text-whiteGold">✦</span>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-whiteGold tracking-wider">CONSULTING BHUMIKARAAN...</h3>
+        <p class="text-xs sm:text-sm text-ivoryMuted leading-relaxed">
+          Weaving your Vedic Lagna, Chandra Rashi, Nakshatra, World Astrology, Personality profile, drawn Tarot archetypes, and timeless Bhagavad Gita wisdom...
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 3: FULL READING, PEACOCK FEATHER GITA PANEL & FOLLOW-UP CHAT   -->
+    <!-- =================================================================== -->
+    <section id="step3Section" class="hidden space-y-6 fade-up">
+      <!-- 1. Cosmic Profile & Synthesis Overview -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-goldLight/15 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-goldBright font-semibold">✦ BhumiKaraan Cosmic Reading ✦</span>
+              <span id="autoSavedIndicator" class="no-print px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[10px] text-emerald-300 font-medium">✓ Auto-Saved</span>
+            </div>
+            <h2 id="readingHeadline" class="font-serif text-xl sm:text-2xl font-bold text-whiteGold mt-1">YOUR COSMIC &amp; DHARMA READING</h2>
+            <p id="readingQuestionEcho" class="text-xs sm:text-sm text-ivoryMuted italic mt-1"></p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="downloadReadingTxt()"
+              class="px-3 py-2 rounded-xl border border-goldBright/50 bg-cosmicMid/85 hover:bg-cosmicLight text-xs font-semibold text-whiteGold transition cursor-pointer"
+              title="Download full reading & follow-up chat as a text file"
+            >
+              ⬇ Download .txt
+            </button>
+            <button
+              type="button"
+              onclick="printReadingPdf()"
+              class="px-3 py-2 rounded-xl border border-goldLight/30 bg-midnight/80 hover:bg-cosmic text-xs font-medium text-goldLight hover:text-whiteGold transition cursor-pointer"
+              title="Print or Save as PDF"
+            >
+              🖨 Print / PDF
+            </button>
+            <button
+              type="button"
+              onclick="copyReadingSummary()"
+              class="px-3 py-2 rounded-xl border border-goldLight/30 bg-midnight/80 hover:bg-cosmic text-xs font-medium text-goldLight hover:text-whiteGold transition cursor-pointer"
+              title="Copy full reading & chat to clipboard"
+            >
+              📋 Copy
+            </button>
+            <button
+              type="button"
+              onclick="resetReading()"
+              class="px-3.5 py-2 rounded-xl border border-goldBright/45 bg-cosmicMid/80 hover:bg-cosmicLight text-xs font-semibold text-whiteGold transition cursor-pointer"
+            >
+              ✦ New Reading
+            </button>
+          </div>
+        </div>
+
+        <!-- 8-Tile Astrology & Personality Summary Grid -->
+        <div id="readingAstroSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <!-- Personalized Cosmic Synthesis -->
+        <div class="rounded-xl bg-midnight/75 border border-goldLight/20 p-4 sm:p-5">
+          <p id="readingAstroSynthesis" class="text-sm text-whiteGold/95 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 2. Sacred Tarot Arcana Unfolded -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-7 space-y-4">
+        <h3 class="font-serif text-base sm:text-lg font-bold tracking-wider text-goldBright">✦ SACRED TAROT ARCANA UNFOLDED</h3>
+        <div id="readingTarotCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 3. Shri Krishna & Bhagavad Gita Teaching with Peacock Feather Turning into Cosmos -->
+      <div class="relative overflow-hidden rounded-2xl border border-goldBright/45 bg-gradient-to-br from-[#160D33] via-[#0B1433] to-[#1D1042] p-5 sm:p-7 shadow-cosmic-card">
+        <!-- Slowly Rotating Sudarshana / Dharma Chakra Backdrop -->
+        <svg class="absolute -right-16 -top-16 w-64 h-64 opacity-[0.09] text-goldBright animate-spin-reverse pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="100" cy="100" r="88" />
+          <circle cx="100" cy="100" r="64" stroke-dasharray="4 4" />
+          <circle cx="100" cy="100" r="24" />
+          <path d="M100 12 L100 188 M12 100 L188 100 M38 38 L162 162 M162 38 L38 162" />
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Bhagavad Gita Verse & Wisdom -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-goldBright font-semibold">
+                <span>🦚</span>
+                <span>Shri Krishna • Bhagavad Gita Teaching</span>
+              </div>
+              <span id="gitaVerseBadge" class="px-3 py-1 rounded-full bg-goldBright/15 border border-goldBright/45 text-xs font-semibold text-whiteGold"></span>
+            </div>
+
+            <div class="rounded-xl bg-navyDeep/80 border border-goldLight/25 p-4 sm:p-5 space-y-3">
+              <p id="gitaSanskrit" class="font-serif text-xs sm:text-sm tracking-wide text-goldLight/95 uppercase leading-relaxed"></p>
+              <blockquote id="gitaTranslation" class="text-sm sm:text-base italic text-whiteGold leading-relaxed border-l-2 border-goldBright pl-3.5"></blockquote>
+            </div>
+
+            <div class="space-y-1.5">
+              <div id="gitaPhilosophyTitle" class="font-serif text-xs sm:text-sm font-bold tracking-wider text-goldBright uppercase"></div>
+              <p id="gitaApplication" class="text-sm text-ivoryMuted leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Right: Mor Pankh (Peacock Feather) Dissolving into Cosmos + Krishna's Bansuri Flute -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center text-center space-y-2">
+            <div class="relative w-52 h-60 flex items-center justify-center animate-float-gentle">
+              <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-[0_0_22px_rgba(245,197,66,0.35)]" fill="none">
+                <defs>
+                  <radialGradient id="morEyeOuter" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="45%" stop-color="#0D9488" />
+                    <stop offset="80%" stop-color="#1E3A8A" />
+                    <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.1" />
+                  </radialGradient>
+                  <radialGradient id="morEyeCore" cx="50%" cy="45%" r="50%">
+                    <stop offset="0%" stop-color="#060B1E" />
+                    <stop offset="65%" stop-color="#312E81" />
+                    <stop offset="100%" stop-color="#F5C542" />
+                  </radialGradient>
+                  <linearGradient id="fluteGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#B8860B" />
+                    <stop offset="50%" stop-color="#FFF5D6" />
+                    <stop offset="100%" stop-color="#D4AF37" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cosmic stardust dissolving upward from feather -->
+                <g class="animate-twinkle">
+                  <circle cx="150" cy="24" r="2.2" fill="#FFF5D6" />
+                  <circle cx="176" cy="40" r="1.6" fill="#F5C542" />
+                  <circle cx="192" cy="64" r="2.4" fill="#38BDF8" />
+                  <circle cx="132" cy="18" r="1.4" fill="#C084FC" />
+                  <circle cx="166" cy="68" r="1.5" fill="#FFF5D6" />
+                  <path d="M180 20 L182 25 L187 27 L182 29 L180 34 L178 29 L173 27 L178 25 Z" fill="#F5C542" />
+                  <path d="M122 36 L123.5 39.5 L127 41 L123.5 42.5 L122 46 L120.5 42.5 L117 41 L120.5 39.5 Z" fill="#FFF5D6" />
+                  <!-- Subtle constellation lines -->
+                  <path d="M132 18 L150 24 L176 40 L192 64" stroke="#F5C542" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="2 3" />
+                </g>
+
+                <!-- Peacock Feather Fronds -->
+                <path d="M98 205 C95 160, 108 115, 134 65" stroke="url(#fluteGold)" stroke-width="2.4" stroke-linecap="round" />
+                <ellipse cx="122" cy="96" rx="44" ry="58" transform="rotate(24 122 96)" fill="url(#morEyeOuter)" opacity="0.85" />
+                <ellipse cx="126" cy="90" rx="25" ry="33" transform="rotate(24 126 90)" fill="#F5C542" fill-opacity="0.32" stroke="#F5C542" stroke-width="1" />
+                <ellipse cx="129" cy="87" rx="14" ry="19" transform="rotate(24 129 87)" fill="url(#morEyeCore)" />
+                <circle cx="133" cy="82" r="3" fill="#FFF5D6" opacity="0.9" />
+
+                <!-- Delicate iridescent feather barbs -->
+                <path d="M100 160 Q72 135 66 108 M104 146 Q74 116 74 84 M112 134 Q82 94 94 58 M142 128 Q170 112 178 86 M148 110 Q176 92 184 62" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round" />
+
+                <!-- Krishna's Golden Bansuri (Flute) -->
+                <g transform="rotate(-14 110 198)">
+                  <rect x="28" y="191" width="164" height="12" rx="6" fill="url(#fluteGold)" />
+                  <circle cx="62" cy="197" r="2.2" fill="#060B1E" />
+                  <circle cx="80" cy="197" r="2.2" fill="#060B1E" />
+                  <circle cx="98" cy="197" r="2.2" fill="#060B1E" />
+                  <circle cx="116" cy="197" r="2.2" fill="#060B1E" />
+                  <circle cx="134" cy="197" r="2.2" fill="#060B1E" />
+                  <circle cx="152" cy="197" r="2.2" fill="#060B1E" />
+                  <line x1="42" y1="191" x2="42" y2="203" stroke="#991B1B" stroke-width="2" />
+                  <line x1="176" y1="191" x2="176" y2="203" stroke="#991B1B" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-goldLight/80 font-semibold">
+              Mor Pankh • From Devotion to Cosmos
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Practical Dharma Reflections & Closing Blessing -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-7 space-y-4">
+        <h3 class="font-serif text-base sm:text-lg font-bold tracking-wider text-goldBright">✦ PRACTICAL DHARMA REFLECTIONS</h3>
+        <ul id="readingReflections" class="space-y-2.5 text-sm text-ivoryMuted leading-relaxed"></ul>
+        <div class="pt-4 border-t border-goldLight/15 text-center">
+          <p id="readingBlessing" class="font-serif text-xs sm:text-sm tracking-wider text-whiteGold uppercase"></p>
+        </div>
+      </div>
+
+      <!-- 5. Context-Aware Follow-Up Q&A Chat -->
+      <div class="glass-panel rounded-2xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-goldLight/15 pb-3">
+          <div>
+            <h3 class="font-serif text-base sm:text-lg font-bold tracking-wider text-whiteGold">CONTINUE CONSULTING BHUMIKARAAN</h3>
+            <p class="text-xs text-ivoryMuted mt-0.5">Ask follow-up questions about your Kundali, personality type, cards, or Gita guidance.</p>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <button
+              type="button"
+              onclick="downloadReadingTxt()"
+              class="px-2.5 py-1 rounded-full border border-goldBright/40 bg-cosmicMid/75 hover:bg-cosmicLight text-[11px] text-whiteGold font-medium transition cursor-pointer"
+              title="Download your complete reading and Q&A chat"
+            >
+              ⬇ Save Chat (.txt)
+            </button>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] text-emerald-300 font-medium">✦ Live Oracle</span>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+
+        <form id="followUpForm" onsubmit="handleFollowUpSubmit(event)" class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <input
+            id="followUpInput"
+            type="text"
+            placeholder="Ask a follow-up question..."
+            class="cosmic-input flex-1 px-4 py-3 rounded-xl text-sm"
+          />
+          <button
+            id="followUpSubmitBtn"
+            type="submit"
+            class="btn-gold px-6 py-3 rounded-xl text-sm shrink-0 cursor-pointer"
+          >
+            Ask ✦
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ON-PAGE SACRED GUIDANCE NOTE, DISCLAIMER & SAFETY NOTICE            -->
+    <!-- =================================================================== -->
+    <section aria-label="Guidance notes and safety disclaimer" class="mt-10 glass-panel rounded-2xl p-4 sm:p-5 border border-goldLight/20 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-goldBright font-semibold">
+          <span>🛡️</span>
+          <span>Important Notes, Disclaimer &amp; Seeker Safety</span>
+        </div>
+        <div class="no-print flex items-center gap-2 text-[11px]">
+          <button type="button" onclick="openLegalModal('disclaimer')" class="text-goldLight hover:text-goldBright underline underline-offset-2 cursor-pointer">Full Disclaimer</button>
+          <span class="text-goldLight/30">•</span>
+          <button type="button" onclick="openLegalModal('safety')" class="text-goldLight hover:text-goldBright underline underline-offset-2 cursor-pointer">Safety Policy</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] sm:text-xs text-ivoryMuted leading-relaxed">
+        <div class="rounded-xl bg-midnight/70 border border-goldLight/10 p-3 space-y-1">
+          <div class="font-semibold text-whiteGold">✦ Reflection &amp; Free Will</div>
+          <p>Tarot, World Astrology, Personality insights, and Bhagavad Gita teachings are offered for self-reflection, philosophical inspiration, and entertainment. Your choices and free will always remain yours.</p>
+        </div>
+        <div class="rounded-xl bg-midnight/70 border border-goldLight/10 p-3 space-y-1">
+          <div class="font-semibold text-whiteGold">✦ Not Professional Advice</div>
+          <p>Readings are AI-assisted interpretations and do not replace licensed medical, mental health, legal, or financial professionals. Calculations depend on accurate birth time and city coordinates.</p>
+        </div>
+        <div class="rounded-xl bg-midnight/70 border border-goldLight/10 p-3 space-y-1">
+          <div class="font-semibold text-whiteGold">✦ Well-Being &amp; Crisis Support</div>
+          <p>If you are experiencing emotional distress or a crisis, please reach out to a trusted person or professional helpline (India 24/7 Tele-MANAS: <strong class="text-whiteGold">14416</strong> or <strong class="text-whiteGold">1-800-891-4416</strong>).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Razorpay KYC-Ready Legal, Disclaimer & Safety Policy Links) -->
+  <footer class="border-t border-goldLight/10 py-6 px-4 text-center text-xs text-ivoryMuted/75 space-y-2.5">
+    <p>BhumiKaraan • For spiritual reflection, self-inquiry, and philosophical inspiration. Recommended for ages 18+.</p>
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-goldLight/80">
+      <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-goldBright underline underline-offset-4 cursor-pointer">Disclaimers &amp; Notes</button>
+      <span class="text-goldLight/30">•</span>
+      <button type="button" onclick="openLegalModal('safety')" class="hover:text-goldBright underline underline-offset-4 cursor-pointer">Safety Policy</button>
+      <span class="text-goldLight/30">•</span>
+      <button type="button" onclick="openLegalModal('privacy')" class="hover:text-goldBright underline underline-offset-4 cursor-pointer">Privacy Policy</button>
+      <span class="text-goldLight/30">•</span>
+      <button type="button" onclick="openLegalModal('terms')" class="hover:text-goldBright underline underline-offset-4 cursor-pointer">Terms of Service</button>
+      <span class="text-goldLight/30">•</span>
+      <button type="button" onclick="openLegalModal('refund')" class="hover:text-goldBright underline underline-offset-4 cursor-pointer">Refund &amp; Cancellation</button>
+      <span class="text-goldLight/30">•</span>
+      <button type="button" onclick="openLegalModal('contact')" class="hover:text-goldBright underline underline-offset-4 cursor-pointer">Contact Us</button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FREEMIUM ₹7/DAY COSMIC PASS MODAL (UPI TEST MODE)                     -->
+  <!-- ===================================================================== -->
+  <div id="upgradeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navyDeep/85 backdrop-blur-md">
+    <div class="glass-panel max-w-md w-full rounded-2xl p-6 space-y-5 border border-goldBright/50 relative fade-up">
+      <button type="button" onclick="closeUpgradeModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-midnight/80 border border-goldLight/25 text-ivoryMuted hover:text-whiteGold flex items-center justify-center cursor-pointer">✕</button>
+
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-full bg-goldBright/15 border border-goldBright/50 flex items-center justify-center text-2xl text-goldBright">✦</div>
+        <h3 class="font-serif text-xl font-bold text-whiteGold">BHUMIKARAAN COSMIC PASS</h3>
+        <p id="upgradeModalSubtitle" class="text-xs sm:text-sm text-ivoryMuted">
+          You have used your 3 free questions. Unlock 24 hours of unlimited Tarot, World Astrology &amp; Gita guidance.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-midnight/85 border border-goldBright/35 p-4 space-y-2">
+        <div class="flex items-baseline justify-between">
+          <span class="font-serif text-sm font-bold text-goldBright">24-HOUR DAY PASS</span>
+          <span class="text-2xl font-bold text-whiteGold">₹7 <span class="text-xs font-normal text-ivoryMuted">/ day</span></span>
+        </div>
+        <ul class="text-xs text-ivoryMuted space-y-1.5 pt-1">
+          <li>✦ Unlimited Tarot Spreads &amp; Follow-up Q&amp;A for 24 hours</li>
+          <li>✦ Full Vedic, Western, Egyptian, Greek &amp; Chinese Kundali</li>
+          <li>✦ 20-Item Psychometric Personality Profile Integration</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          onclick="simulateUpiPayment()"
+          class="btn-gold w-full py-3 rounded-xl text-sm cursor-pointer"
+        >
+          Pay ₹7 via UPI (Test Mode) ✦
+        </button>
+        <button
+          type="button"
+          onclick="resetFreeQuotaForTesting()"
+          class="w-full py-2 rounded-xl border border-goldLight/20 bg-midnight/60 hover:bg-cosmic text-xs text-ivoryMuted hover:text-whiteGold transition cursor-pointer"
+        >
+          Reset 3 Free Questions (Preview Testing)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SAVED READINGS & CHAT HISTORY MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div id="savedReadingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navyDeep/85 backdrop-blur-md">
+    <div class="glass-panel max-w-2xl w-full max-h-[85vh] flex flex-col rounded-2xl p-5 sm:p-6 border border-goldBright/45 relative fade-up">
+      <div class="flex items-center justify-between gap-3 border-b border-goldLight/15 pb-3.5">
+        <div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-whiteGold">📜 SAVED READINGS &amp; CHATS</h3>
+          <p class="text-xs text-ivoryMuted mt-0.5">Your Kundali, Tarot spreads, Gita teachings &amp; follow-up Q&amp;A are auto-saved on this device.</p>
+        </div>
+        <button type="button" onclick="closeSavedReadingsModal()" aria-label="Close saved readings" class="w-8 h-8 rounded-full bg-midnight/80 border border-goldLight/25 text-ivoryMuted hover:text-whiteGold flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="savedReadingsList" class="flex-1 overflow-y-auto py-4 space-y-3 pr-1"></div>
+
+      <div class="pt-3 border-t border-goldLight/15 flex items-center justify-between gap-2 text-[11px] text-ivoryMuted/80">
+        <span>Stored locally in your browser</span>
+        <button type="button" onclick="closeSavedReadingsModal()" class="px-4 py-1.5 rounded-xl border border-goldLight/25 bg-midnight/75 hover:bg-cosmic text-xs text-whiteGold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LEGAL & POLICY MODAL (REQUIRED FOR RAZORPAY LIVE KYC APPROVAL)        -->
+  <!-- ===================================================================== -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navyDeep/85 backdrop-blur-md">
+    <div class="glass-panel max-w-xl w-full max-h-[82vh] flex flex-col rounded-2xl p-5 sm:p-6 border border-goldBright/45 relative fade-up">
+      <div class="flex items-center justify-between gap-3 border-b border-goldLight/15 pb-3">
+        <h3 id="legalModalTitle" class="font-serif text-lg font-bold text-whiteGold">Policy</h3>
+        <button type="button" onclick="closeLegalModal()" aria-label="Close legal modal" class="w-8 h-8 rounded-full bg-midnight/80 border border-goldLight/25 text-ivoryMuted hover:text-whiteGold flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="legalModalBody" class="flex-1 overflow-y-auto py-4 text-xs sm:text-sm text-ivoryMuted leading-relaxed space-y-3 pr-1"></div>
+      <div class="pt-3 border-t border-goldLight/15 text-right">
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-1.5 rounded-xl border border-goldLight/25 bg-midnight/75 hover:bg-cosmic text-xs text-whiteGold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ANIMATED COSMIC STARFIELD & SHOOTING STARS CANVAS
+    // =========================================================================
+    (function initStarfield() {
+      const canvas = document.getElementById('starfieldCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0;
+      let stars = [];
+      let shootingStars = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(180, Math.floor((width * height) / 9500));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.5 + 0.35,
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: -Math.random() * 0.14 - 0.03,
+          alpha: Math.random() * 0.7 + 0.25,
+          twinkleSpeed: Math.random() * 0.02 + 0.008,
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.7 ? '#F5C542' : (Math.random() > 0.5 ? '#FFF5D6' : '#C4B5FD')
+        }));
+      }
+
+      function maybeSpawnShootingStar() {
+        if (shootingStars.length < 2 && Math.random() < 0.0045) {
+          shootingStars.push({
+            x: Math.random() * width * 0.8 + width * 0.1,
+            y: Math.random() * height * 0.35,
+            len: Math.random() * 75 + 55,
+            speed: Math.random() * 6 + 7,
+            alpha: 1
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += s.twinkleSpeed;
+          if (s.y < -4) { s.y = height + 4; s.x = Math.random() * width; }
+          if (s.x < -4) s.x = width + 4;
+          if (s.x > width + 4) s.x = -4;
+
+          const currentAlpha = Math.max(0.12, Math.min(1, s.alpha + Math.sin(s.phase) * 0.3));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = currentAlpha;
+          ctx.fill();
+        }
+
+        maybeSpawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.speed;
+          st.y += st.speed * 0.42;
+          st.alpha -= 0.018;
+          if (st.alpha <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.42);
+          grad.addColorStop(0, `rgba(255, 245, 214, ${st.alpha})`);
+          grad.addColorStop(1, 'rgba(245, 197, 66, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.len, st.y - st.len * 0.42);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', () => {
+        resize();
+        animate();
+      });
+      // Fallback immediate init if load already fired
+      if (document.readyState === 'complete') {
+        resize();
+        animate();
+      }
+    })();
+
+    // =========================================================================
+    // 2. APPLICATION STATE & FREEMIUM QUOTA MANAGER (3 FREE -> ₹7/DAY PASS)
+    // =========================================================================
+    const FREE_LIMIT = 3;
+    const STORAGE_KEY_USED = 'bhumikaraan_free_used_v1';
+    const STORAGE_KEY_PASS = 'bhumikaraan_pass_until_v1';
+    const STORAGE_KEY_SAVED = 'bhumikaraan_saved_readings_v1';
+
+    const state = {
+      name: '',
+      birthDate: '',
+      birthTime: '12:00',
+      unknownTime: false,
+      birthPlace: '',
+      question: '',
+      spreadCount: 3,
+      astrology: null,
+      personality: null,
+      quizAnswers: {},
+      quizPage: 0,
+      shuffledDeck: [],
+      drawnCards: [],
+      lastReading: null,
+      chatHistory: [],
+      currentReadingId: null
+    };
+
+    function getFreeUsed() {
+      return parseInt(localStorage.getItem(STORAGE_KEY_USED) || '0', 10);
+    }
+
+    function isDayPassActive() {
+      const until = parseInt(localStorage.getItem(STORAGE_KEY_PASS) || '0', 10);
+      return Date.now() < until;
+    }
+
+    function canAskQuestion() {
+      return isDayPassActive() || getFreeUsed() < FREE_LIMIT;
+    }
+
+    function consumeQuestionQuota() {
+      if (isDayPassActive()) return;
+      const next = getFreeUsed() + 1;
+      localStorage.setItem(STORAGE_KEY_USED, String(next));
+      updatePlanBadge();
+    }
+
+    function updatePlanBadge() {
+      const el = document.getElementById('planStatusText');
+      if (!el) return;
+      if (isDayPassActive()) {
+        const until = parseInt(localStorage.getItem(STORAGE_KEY_PASS) || '0', 10);
+        const hrs = Math.max(1, Math.ceil((until - Date.now()) / 3600000));
+        el.textContent = `Cosmic Pass (${hrs}h left)`;
+      } else {
+        const left = Math.max(0, FREE_LIMIT - getFreeUsed());
+        el.textContent = `${left}/${FREE_LIMIT} Free Left`;
+      }
+    }
+
+    function openUpgradeModal() {
+      const modal = document.getElementById('upgradeModal');
+      const sub = document.getElementById('upgradeModalSubtitle');
+      if (sub) {
+        if (isDayPassActive()) {
+          sub.textContent = 'Your 24-hour Cosmic Pass is currently active! You have unlimited readings and follow-up questions.';
+        } else {
+          const left = Math.max(0, FREE_LIMIT - getFreeUsed());
+          sub.textContent = left > 0
+            ? `You currently have ${left} free question${left === 1 ? '' : 's'} remaining. Upgrade anytime for ₹7/day.`
+            : 'You have used all 3 free questions. Unlock 24 hours of unlimited Tarot, World Astrology & Gita guidance for ₹7.';
+        }
+      }
+      modal?.classList.remove('hidden');
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgradeModal')?.classList.add('hidden');
+    }
+
+    async function simulateUpiPayment() {
+      // Production Mode: Launch real Razorpay UPI Checkout via Vercel backend
+      if (APP_CONFIG.PRODUCTION_MODE) {
+        try {
+          showToast('Initiating secure ₹7 UPI checkout...');
+          const orderRes = await fetch(APP_CONFIG.CREATE_ORDER_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ plan: 'day_pass_7_inr' })
+          });
+          if (!orderRes.ok) throw new Error('Order creation failed');
+          const order = await orderRes.json();
+
+          if (typeof window.Razorpay === 'undefined') {
+            throw new Error('Razorpay Checkout script not loaded');
+          }
+
+          const rzp = new window.Razorpay({
+            key: APP_CONFIG.RAZORPAY_KEY_ID || order.keyId,
+            amount: order.amount,
+            currency: 'INR',
+            name: 'BhumiKaraan',
+            description: '24-Hour Cosmic Pass (Unlimited Readings & Q&A)',
+            order_id: order.id,
+            theme: { color: '#D4AF37' },
+            handler: async (response) => {
+              const verifyRes = await fetch(APP_CONFIG.VERIFY_PAYMENT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(response)
+              });
+              if (verifyRes.ok) {
+                const passUntil = Date.now() + 24 * 60 * 60 * 1000;
+                localStorage.setItem(STORAGE_KEY_PASS, String(passUntil));
+                updatePlanBadge();
+                closeUpgradeModal();
+                showToast('Payment verified! ₹7 Cosmic Pass active for 24 hours ✦');
+              } else {
+                showToast('Payment verification pending. Please contact support if debited.');
+              }
+            }
+          });
+          rzp.open();
+          return;
+        } catch (err) {
+          showToast('Live UPI checkout unavailable right now. Please try again shortly.');
+          return;
+        }
+      }
+
+      // Preview / Test Mode: Instant simulated 24-hour unlock
+      const passUntil = Date.now() + 24 * 60 * 60 * 1000;
+      localStorage.setItem(STORAGE_KEY_PASS, String(passUntil));
+      updatePlanBadge();
+      closeUpgradeModal();
+      showToast('₹7 UPI Cosmic Pass Activated for 24 hours! ✦');
+    }
+
+    function resetFreeQuotaForTesting() {
+      localStorage.setItem(STORAGE_KEY_USED, '0');
+      localStorage.removeItem(STORAGE_KEY_PASS);
+      updatePlanBadge();
+      closeUpgradeModal();
+      showToast('Reset to 3/3 free questions for testing ✦');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl border border-goldBright/60 bg-cosmicMid/95 text-xs text-whiteGold shadow-gold-glow fade-up';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.35s ease';
+        setTimeout(() => toast.remove(), 350);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. EXACT MULTI-TRADITION ASTROLOGY ENGINE
+    //    (Vedic Lahiri Ayanamsa, Western Tropical, Egyptian, Greek, Chinese)
+    // =========================================================================
+    const WESTERN_SIGNS = [
+      { name: 'Aries', glyph: '♈', element: 'Fire', ruler: 'Mars' },
+      { name: 'Taurus', glyph: '♉', element: 'Earth', ruler: 'Venus' },
+      { name: 'Gemini', glyph: '♊', element: 'Air', ruler: 'Mercury' },
+      { name: 'Cancer', glyph: '♋', element: 'Water', ruler: 'Moon' },
+      { name: 'Leo', glyph: '♌', element: 'Fire', ruler: 'Sun' },
+      { name: 'Virgo', glyph: '♍', element: 'Earth', ruler: 'Mercury' },
+      { name: 'Libra', glyph: '♎', element: 'Air', ruler: 'Venus' },
+      { name: 'Scorpio', glyph: '♏', element: 'Water', ruler: 'Pluto / Mars' },
+      { name: 'Sagittarius', glyph: '♐', element: 'Fire', ruler: 'Jupiter' },
+      { name: 'Capricorn', glyph: '♑', element: 'Earth', ruler: 'Saturn' },
+      { name: 'Aquarius', glyph: '♒', element: 'Air', ruler: 'Uranus / Saturn' },
+      { name: 'Pisces', glyph: '♓', element: 'Water', ruler: 'Neptune / Jupiter' }
+    ];
+
+    const VEDIC_RASHIS = [
+      { name: 'Mesha', english: 'Aries', element: 'Agni (Fire)', ruler: 'Mangala (Mars)' },
+      { name: 'Vrishabha', english: 'Taurus', element: 'Prithvi (Earth)', ruler: 'Shukra (Venus)' },
+      { name: 'Mithuna', english: 'Gemini', element: 'Vayu (Air)', ruler: 'Budha (Mercury)' },
+      { name: 'Karka', english: 'Cancer', element: 'Jala (Water)', ruler: 'Chandra (Moon)' },
+      { name: 'Simha', english: 'Leo', element: 'Agni (Fire)', ruler: 'Surya (Sun)' },
+      { name: 'Kanya', english: 'Virgo', element: 'Prithvi (Earth)', ruler: 'Budha (Mercury)' },
+      { name: 'Tula', english: 'Libra', element: 'Vayu (Air)', ruler: 'Shukra (Venus)' },
+      { name: 'Vrishchika', english: 'Scorpio', element: 'Jala (Water)', ruler: 'Mangala (Mars)' },
+      { name: 'Dhanu', english: 'Sagittarius', element: 'Agni (Fire)', ruler: 'Guru (Jupiter)' },
+      { name: 'Makara', english: 'Capricorn', element: 'Prithvi (Earth)', ruler: 'Shani (Saturn)' },
+      { name: 'Kumbha', english: 'Aquarius', element: 'Vayu (Air)', ruler: 'Shani (Saturn)' },
+      { name: 'Meena', english: 'Pisces', element: 'Jala (Water)', ruler: 'Guru (Jupiter)' }
+    ];
+
+    const NAKSHATRAS = [
+      { name: 'Ashwini', lord: 'Ketu' }, { name: 'Bharani', lord: 'Venus' }, { name: 'Krittika', lord: 'Sun' },
+      { name: 'Rohini', lord: 'Moon' }, { name: 'Mrigashira', lord: 'Mars' }, { name: 'Ardra', lord: 'Rahu' },
+      { name: 'Punarvasu', lord: 'Jupiter' }, { name: 'Pushya', lord: 'Saturn' }, { name: 'Ashlesha', lord: 'Mercury' },
+      { name: 'Magha', lord: 'Ketu' }, { name: 'Purva Phalguni', lord: 'Venus' }, { name: 'Uttara Phalguni', lord: 'Sun' },
+      { name: 'Hasta', lord: 'Moon' }, { name: 'Chitra', lord: 'Mars' }, { name: 'Swati', lord: 'Rahu' },
+      { name: 'Vishakha', lord: 'Jupiter' }, { name: 'Anuradha', lord: 'Saturn' }, { name: 'Jyeshtha', lord: 'Mercury' },
+      { name: 'Mula', lord: 'Ketu' }, { name: 'Purva Ashadha', lord: 'Venus' }, { name: 'Uttara Ashadha', lord: 'Sun' },
+      { name: 'Shravana', lord: 'Moon' }, { name: 'Dhanishta', lord: 'Mars' }, { name: 'Shatabhisha', lord: 'Rahu' },
+      { name: 'Purva Bhadrapada', lord: 'Jupiter' }, { name: 'Uttara Bhadrapada', lord: 'Saturn' }, { name: 'Revati', lord: 'Mercury' }
+    ];
+
+    const GREEK_PATRONS = [
+      { deity: 'Ares', temperament: 'Choleric • Courageous Pioneer', gift: 'Bold initiative & decisive action' },
+      { deity: 'Aphrodite', temperament: 'Melancholic • Sensory Creator', gift: 'Beauty, devotion & steady abundance' },
+      { deity: 'Hermes', temperament: 'Sanguine • Swift Messenger', gift: 'Curiosity, wit & versatile intellect' },
+      { deity: 'Artemis', temperament: 'Phlegmatic • Lunar Protector', gift: 'Deep intuition, sanctuary & fierce loyalty' },
+      { deity: 'Apollo', temperament: 'Choleric • Solar Luminary', gift: 'Creative radiance, honor & clear vision' },
+      { deity: 'Demeter', temperament: 'Melancholic • Sacred Keeper', gift: 'Discernment, craft & healing service' },
+      { deity: 'Athena', temperament: 'Sanguine • Wise Strategist', gift: 'Justice, diplomacy & balanced insight' },
+      { deity: 'Hades', temperament: 'Phlegmatic • Keeper of Depths', gift: 'Resilience, transformation & hidden truth' },
+      { deity: 'Zeus', temperament: 'Choleric • Sky Philosopher', gift: 'Wisdom, expansion & noble optimism' },
+      { deity: 'Cronus', temperament: 'Melancholic • Master of Time', gift: 'Discipline, mastery & enduring legacy' },
+      { deity: 'Uranus', temperament: 'Sanguine • Celestial Innovator', gift: 'Originality, freedom & humanitarian vision' },
+      { deity: 'Poseidon', temperament: 'Phlegmatic • Mystic of Oceans', gift: 'Compassion, imagination & spiritual depth' }
+    ];
+
+    const CITY_COORDS = [
+      { keys: ['navi mumbai', 'airoli', 'vashi', 'thane', 'mumbai', 'bombay'], label: 'Mumbai, India', lat: 19.076, lon: 72.8777, tz: 5.5 },
+      { keys: ['pune'], label: 'Pune, India', lat: 18.5204, lon: 73.8567, tz: 5.5 },
+      { keys: ['delhi', 'new delhi', 'noida', 'gurgaon', 'gurugram'], label: 'New Delhi, India', lat: 28.6139, lon: 77.209, tz: 5.5 },
+      { keys: ['bangalore', 'bengaluru'], label: 'Bengaluru, India', lat: 12.9716, lon: 77.5946, tz: 5.5 },
+      { keys: ['hyderabad'], label: 'Hyderabad, India', lat: 17.385, lon: 78.4867, tz: 5.5 },
+      { keys: ['chennai', 'madras'], label: 'Chennai, India', lat: 13.0827, lon: 80.2707, tz: 5.5 },
+      { keys: ['kolkata', 'calcutta'], label: 'Kolkata, India', lat: 22.5726, lon: 88.3639, tz: 5.5 },
+      { keys: ['ahmedabad', 'surat', 'vadodara', 'gujarat'], label: 'Ahmedabad, India', lat: 23.0225, lon: 72.5714, tz: 5.5 },
+      { keys: ['jaipur', 'udaipur', 'jodhpur'], label: 'Jaipur, India', lat: 26.9124, lon: 75.7873, tz: 5.5 },
+      { keys: ['lucknow', 'varanasi', 'kanpur', 'agra', 'prayagraj'], label: 'Lucknow, India', lat: 26.8467, lon: 80.9462, tz: 5.5 },
+      { keys: ['nagpur', 'nashik', 'aurangabad'], label: 'Nagpur, India', lat: 21.1458, lon: 79.0882, tz: 5.5 },
+      { keys: ['indore', 'bhopal'], label: 'Indore, India', lat: 22.7196, lon: 75.8577, tz: 5.5 },
+      { keys: ['kochi', 'trivandrum', 'kerala'], label: 'Kochi, India', lat: 9.9312, lon: 76.2673, tz: 5.5 },
+      { keys: ['chandigarh', 'amritsar', 'ludhiana'], label: 'Chandigarh, India', lat: 30.7333, lon: 76.7794, tz: 5.5 },
+      { keys: ['london', 'uk', 'england'], label: 'London, UK', lat: 51.5074, lon: -0.1278, tz: 0 },
+      { keys: ['new york', 'nyc', 'boston', 'washington', 'toronto'], label: 'New York, USA', lat: 40.7128, lon: -74.006, tz: -5 },
+      { keys: ['los angeles', 'san francisco', 'seattle'], label: 'Los Angeles, USA', lat: 34.0522, lon: -118.2437, tz: -8 },
+      { keys: ['chicago', 'dallas', 'houston'], label: 'Chicago, USA', lat: 41.8781, lon: -87.6298, tz: -6 },
+      { keys: ['dubai', 'abu dhabi', 'uae'], label: 'Dubai, UAE', lat: 25.2048, lon: 55.2708, tz: 4 },
+      { keys: ['singapore'], label: 'Singapore', lat: 1.3521, lon: 103.8198, tz: 8 },
+      { keys: ['sydney', 'melbourne', 'australia'], label: 'Sydney, Australia', lat: -33.8688, lon: 151.2093, tz: 10 },
+      { keys: ['tokyo', 'japan'], label: 'Tokyo, Japan', lat: 35.6762, lon: 139.6503, tz: 9 }
+    ];
+
+    function lookupPlaceCoords(placeStr) {
+      const q = (placeStr || '').toLowerCase().trim();
+      for (const c of CITY_COORDS) {
+        if (c.keys.some((k) => q.includes(k))) return c;
+      }
+      return { label: placeStr ? `${placeStr} (IST Est.)` : 'India (IST)', lat: 20.5937, lon: 78.9629, tz: 5.5 };
+    }
+
+    function normDeg(d) {
+      return ((d % 360) + 360) % 360;
+    }
+
+    function formatSignDeg(degInSign) {
+      const d = Math.floor(degInSign);
+      const m = Math.floor((degInSign - d) * 60);
+      return `${d}°${String(m).padStart(2, '0')}′`;
+    }
+
+    function getEgyptianSign(month, day) {
+      const md = month * 100 + day;
+      const inRange = (ranges) => ranges.some(([a, b]) => md >= a && md <= b);
+      if (inRange([[101, 107], [619, 628], [901, 907], [1118, 1126]])) return { name: 'The Nile', trait: 'Peaceful observer, healer & intuitive mediator' };
+      if (inRange([[108, 121], [201, 211]])) return { name: 'Amon-Ra', trait: 'Radiant visionary, confident creator & inspiring leader' };
+      if (inRange([[122, 131], [908, 922]])) return { name: 'Mut', trait: 'Nurturing protector, deeply patient & wise counselor' };
+      if (inRange([[212, 229], [820, 831]])) return { name: 'Geb', trait: 'Grounded empath, loyal heart & guardian of truth' };
+      if (inRange([[301, 310], [1127, 1218]])) return { name: 'Osiris', trait: 'Dual-natured innovator, resilient & endlessly curious' };
+      if (inRange([[311, 331], [1018, 1029], [1219, 1231]])) return { name: 'Isis', trait: 'Direct, protective mystic with luminous devotion' };
+      if (inRange([[401, 419], [1108, 1117]])) return { name: 'Thoth', trait: 'Brilliant problem-solver, scribe of wisdom & logic' };
+      if (inRange([[420, 507], [812, 819]])) return { name: 'Horus', trait: 'Courageous visionary, determined & sovereign spirit' };
+      if (inRange([[508, 527], [629, 713]])) return { name: 'Anubis', trait: 'Deeply introspective, compassionate guardian of inner truth' };
+      if (inRange([[528, 618], [928, 1002]])) return { name: 'Seth', trait: 'Perfectionist seeker of transformation & adventure' };
+      if (inRange([[714, 728], [923, 927], [1003, 1017]])) return { name: 'Bastet', trait: 'Graceful seeker of balance, intuition & quiet strength' };
+      return { name: 'Sekhmet', trait: 'Fierce champion of justice, discipline & noble pride' };
+    }
+
+    function getChineseZodiac(year, month, day) {
+      // Approximate Lunar New Year boundary (~Feb 4 Li Chun)
+      const adjYear = (month === 1 || (month === 2 && day < 4)) ? year - 1 : year;
+      const animals = [
+        { name: 'Rat', trait: 'Resourceful, sharp-witted & adaptable' },
+        { name: 'Ox', trait: 'Steadfast, dependable & quietly strong' },
+        { name: 'Tiger', trait: 'Brave, magnetic & fiercely independent' },
+        { name: 'Rabbit', trait: 'Gentle, diplomatic & perceptively wise' },
+        { name: 'Dragon', trait: 'Visionary, charismatic & bold' },
+        { name: 'Snake', trait: 'Enigmatic, analytical & deeply intuitive' },
+        { name: 'Horse', trait: 'Free-spirited, energetic & warm-hearted' },
+        { name: 'Goat', trait: 'Artistic, compassionate & serene' },
+        { name: 'Monkey', trait: 'Inventive, playful & quick-minded' },
+        { name: 'Rooster', trait: 'Observant, honest & courageous' },
+        { name: 'Dog', trait: 'Loyal, principled & protective' },
+        { name: 'Pig', trait: 'Generous, sincere & resilient' }
+      ];
+      const elements = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+      const animalIdx = ((adjYear - 1900) % 12 + 12) % 12;
+      const elemIdx = Math.floor((((adjYear - 1924) % 10 + 10) % 10) / 2);
+      const polarity = adjYear % 2 === 0 ? 'Yang' : 'Yin';
+      const animal = animals[animalIdx];
+      const element = elements[elemIdx];
+      return {
+        animal: animal.name,
+        element,
+        polarity,
+        fullName: `${element} ${animal.name}`,
+        trait: animal.trait
+      };
+    }
+
+    function computeDualAstrology(dateStr, timeStr, unknownTime, placeStr) {
+      if (!dateStr) return null;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = (unknownTime || !timeStr ? '12:00' : timeStr).split(':').map(Number);
+      const loc = lookupPlaceCoords(placeStr);
+
+      // Julian Day in UT
+      const utcHours = hh + mm / 60 - loc.tz;
+      let year = y, month = m;
+      if (month <= 2) { year -= 1; month += 12; }
+      const A = Math.floor(year / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      const jd = Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + d + utcHours / 24 + B - 1524.5;
+      const T = (jd - 2451545.0) / 36525.0; // Julian centuries since J2000
+
+      // Lahiri Ayanamsa (Chitrapaksha)
+      const ayanamsa = 23.853056 + 1.396971 * T;
+
+      // Tropical Sun Longitude
+      const L0 = normDeg(280.46646 + 36000.76983 * T);
+      const M = normDeg(357.52911 + 35999.05029 * T);
+      const Mrad = (M * Math.PI) / 180;
+      const C = (1.914602 - 0.004817 * T) * Math.sin(Mrad) + 0.019993 * Math.sin(2 * Mrad);
+      const sunTrop = normDeg(L0 + C);
+      const sunSid = normDeg(sunTrop - ayanamsa);
+
+      // Tropical Moon Longitude (compact Meeus series)
+      const Lp = normDeg(218.3164477 + 481267.88123421 * T);
+      const D = normDeg(297.8501921 + 445267.1114034 * T);
+      const Mp = normDeg(134.9633964 + 477198.8675055 * T);
+      const F = normDeg(93.2720950 + 483202.0175233 * T);
+      const d2r = Math.PI / 180;
+      const moonTrop = normDeg(
+        Lp
+        + 6.289 * Math.sin(Mp * d2r)
+        + 1.274 * Math.sin((2 * D - Mp) * d2r)
+        + 0.658 * Math.sin(2 * D * d2r)
+        + 0.214 * Math.sin(2 * Mp * d2r)
+        - 0.186 * Math.sin(M * d2r)
+        - 0.114 * Math.sin(2 * F * d2r)
+      );
+      const moonSid = normDeg(moonTrop - ayanamsa);
+
+      // Ascendant (Lagna) via Local Sidereal Time
+      let lagna = null;
+      if (!unknownTime && timeStr) {
+        const gmst = normDeg(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
+        const lstRad = normDeg(gmst + loc.lon) * d2r;
+        const epsRad = (23.439291 - 0.0130042 * T) * d2r;
+        const latRad = loc.lat * d2r;
+        const ascTrop = normDeg(
+          Math.atan2(
+            Math.cos(lstRad),
+            -(Math.sin(lstRad) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad))
+          ) * (180 / Math.PI)
+        );
+        const ascSid = normDeg(ascTrop - ayanamsa);
+        const ascIdx = Math.floor(ascSid / 30);
+        lagna = {
+          ...VEDIC_RASHIS[ascIdx],
+          degreeStr: formatSignDeg(ascSid % 30)
+        };
+      }
+
+      const westIdx = Math.floor(sunTrop / 30);
+      const vedicIdx = Math.floor(sunSid / 30);
+      const moonIdx = Math.floor(moonSid / 30);
+
+      // Nakshatra & Pada (27 nakshatras, each 13°20' = 13.3333°, 4 padas of 3°20')
+      const nakSize = 360 / 27;
+      const nakIdx = Math.floor(moonSid / nakSize) % 27;
+      const pada = Math.floor((moonSid % nakSize) / (nakSize / 4)) + 1;
+
+      return {
+        location: loc,
+        western: { ...WESTERN_SIGNS[westIdx], degreeStr: formatSignDeg(sunTrop % 30) },
+        vedic: { ...VEDIC_RASHIS[vedicIdx], degreeStr: formatSignDeg(sunSid % 30) },
+        moon: { ...VEDIC_RASHIS[moonIdx], degreeStr: formatSignDeg(moonSid % 30) },
+        nakshatra: { ...NAKSHATRAS[nakIdx], pada },
+        lagna,
+        egyptian: getEgyptianSign(m, d),
+        greek: GREEK_PATRONS[westIdx],
+        chinese: getChineseZodiac(y, m, d)
+      };
+    }
+
+    function handleUnknownTimeToggle() {
+      const cb = document.getElementById('unknownTime');
+      const timeInput = document.getElementById('birthTime');
+      state.unknownTime = !!cb?.checked;
+      if (timeInput) timeInput.disabled = state.unknownTime;
+      updateLiveAstrology();
+    }
+
+    function updateLiveAstrology() {
+      const dateStr = document.getElementById('birthDate')?.value || '';
+      const timeStr = document.getElementById('birthTime')?.value || '12:00';
+      const unknown = !!document.getElementById('unknownTime')?.checked;
+      const placeStr = document.getElementById('birthPlace')?.value || '';
+
+      state.birthDate = dateStr;
+      state.birthTime = timeStr;
+      state.unknownTime = unknown;
+      state.birthPlace = placeStr;
+
+      const preview = document.getElementById('liveAstroPreview');
+      if (!dateStr) {
+        preview?.classList.add('hidden');
+        state.astrology = null;
+        return;
+      }
+
+      const a = computeDualAstrology(dateStr, timeStr, unknown, placeStr);
+      state.astrology = a;
+      if (!a) return;
+
+      document.getElementById('previewLocationMeta').textContent = `${a.location.label} • UTC${a.location.tz >= 0 ? '+' : ''}${a.location.tz}`;
+      document.getElementById('prevWestGlyph').textContent = a.western.glyph;
+      document.getElementById('prevWestSign').textContent = `${a.western.name.toUpperCase()} (${a.western.degreeStr})`;
+      document.getElementById('prevWestMeta').textContent = `${a.western.element} • Ruler: ${a.western.ruler}`;
+
+      document.getElementById('prevVedicSign').textContent = `${a.vedic.name.toUpperCase()} (${a.vedic.degreeStr})`;
+      document.getElementById('prevVedicMeta').textContent = `${a.vedic.element} • Lord: ${a.vedic.ruler}`;
+
+      document.getElementById('prevMoonSign').textContent = `${a.moon.name.toUpperCase()} (${a.moon.degreeStr})`;
+      document.getElementById('prevMoonMeta').textContent = `${a.nakshatra.name} • Pada ${a.nakshatra.pada} (Lord: ${a.nakshatra.lord})`;
+
+      if (a.lagna) {
+        document.getElementById('prevLagnaSign').textContent = `${a.lagna.name.toUpperCase()} (${a.lagna.degreeStr})`;
+        document.getElementById('prevLagnaMeta').textContent = `Lord: ${a.lagna.ruler}`;
+      } else {
+        document.getElementById('prevLagnaSign').textContent = 'BIRTH TIME UNKNOWN';
+        document.getElementById('prevLagnaMeta').textContent = 'Enter birth time for exact Lagna';
+      }
+
+      document.getElementById('prevEgyptSign').textContent = a.egyptian.name.toUpperCase();
+      document.getElementById('prevEgyptMeta').textContent = a.egyptian.trait;
+
+      document.getElementById('prevGreekSign').textContent = a.greek.deity.toUpperCase();
+      document.getElementById('prevGreekMeta').textContent = a.greek.temperament;
+
+      document.getElementById('prevChineseSign').textContent = a.chinese.fullName.toUpperCase();
+      document.getElementById('prevChineseMeta').textContent = `${a.chinese.polarity} • ${a.chinese.trait}`;
+
+      preview?.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 4. 20-STATEMENT PSYCHOMETRIC PERSONALITY TEST (16 TYPES + A/T)
+    // =========================================================================
+    const PERSONALITY_TYPES = {
+      INFJ: { title: 'The Advocate • Mystic Seer', desc: 'Deeply intuitive, empathetic, and drawn to meaning, purpose, and quiet transformation.' },
+      INTJ: { title: 'The Architect • Cosmic Strategist', desc: 'Independent visionary who sees long-range patterns and builds disciplined mastery.' },
+      INFP: { title: 'The Mediator • Soulful Alchemist', desc: 'Guided by inner values, poetic imagination, and heartfelt authenticity.' },
+      INTP: { title: 'The Logician • Astral Sage', desc: 'Curious, analytical truth-seeker who questions assumptions and unravels complex systems.' },
+      ENFJ: { title: 'The Protagonist • Radiant Mentor', desc: 'Warm, inspiring catalyst who uplifts others toward their highest Dharma.' },
+      ENTJ: { title: 'The Commander • Sovereign Visionary', desc: 'Decisive, ambitious leader who turns grand ideals into tangible reality.' },
+      ENFP: { title: 'The Campaigner • Luminary Dreamer', desc: 'Enthusiastic explorer of possibilities, soulful connections, and creative freedom.' },
+      ENTP: { title: 'The Debater • Celestial Catalyst', desc: 'Inventive, sharp-minded challenger who sparks breakthroughs and fresh paths.' },
+      ISFJ: { title: 'The Defender • Devoted Protector', desc: 'Loyal, observant, and deeply caring keeper of harmony and sacred trust.' },
+      ISTJ: { title: 'The Logistician • Steadfast Guardian', desc: 'Grounded, honorable, and dependable builder of lasting order and integrity.' },
+      ESFJ: { title: 'The Consul • Harmonious Host', desc: 'Generous, community-hearted connector who brings warmth and stability.' },
+      ESTJ: { title: 'The Executive • Dharmic Architect', desc: 'Clear-headed organizer who champions fairness, structure, and decisive results.' },
+      ISFP: { title: 'The Adventurer • Ethereal Creator', desc: 'Sensitive, present-moment artist who honors beauty, freedom, and quiet grace.' },
+      ISTP: { title: 'The Virtuoso • Quiet Artisan', desc: 'Calm, resourceful problem-solver who masters real-world challenges with poise.' },
+      ESFP: { title: 'The Entertainer • Vibrant Muse', desc: 'Joyful, spontaneous spirit who illuminates every room with living presence.' },
+      ESTP: { title: 'The Entrepreneur • Bold Trailblazer', desc: 'Dynamic, fearless realist who thrives in momentum and decisive action.' }
+    };
+
+    const PERSONALITY_QUIZ = [
+      // Page 1
+      { id: 'q1', axis: 'EI', dir: -1, text: 'Even when I enjoy socializing, I need meaningful quiet time alone to recharge my energy.' },
+      { id: 'q2', axis: 'NS', dir: 1, text: 'I often get absorbed in abstract theories, hidden patterns, or "what if" questions.' },
+      { id: 'q3', axis: 'TF', dir: 1, text: 'In a disagreement, getting the logic and facts right matters more to me than keeping everyone comfortable.' },
+      { id: 'q4', axis: 'JP', dir: -1, text: 'I prefer keeping my options open and adapting as I go rather than following a strict, pre-set schedule.' },
+      { id: 'q5', axis: 'AT', dir: 1, text: 'I rarely lose sleep second-guessing decisions I have already made.' },
+      // Page 2
+      { id: 'q6', axis: 'EI', dir: 1, text: 'I feel energized walking into a lively group and starting conversations with new people.' },
+      { id: 'q7', axis: 'NS', dir: -1, text: 'I prefer focusing on concrete, hands-on realities rather than philosophical speculation.' },
+      { id: 'q8', axis: 'TF', dir: -1, text: 'When making an important choice, I weigh how it will emotionally affect people above cold efficiency.' },
+      { id: 'q9', axis: 'JP', dir: 1, text: 'I feel much calmer when my tasks are planned out, organized, and finished well before the deadline.' },
+      { id: 'q10', axis: 'AT', dir: -1, text: 'I frequently worry about whether I could have performed better or if others noticed my mistakes.' },
+      // Page 3
+      { id: 'q11', axis: 'EI', dir: -1, text: 'I prefer one deep, curious conversation with a close friend over small talk at a big gathering.' },
+      { id: 'q12', axis: 'NS', dir: 1, text: 'I would rather figure out how a system works from first principles than simply follow step-by-step instructions.' },
+      { id: 'q13', axis: 'TF', dir: 1, text: 'When someone criticizes my approach, I evaluate whether their reasoning holds up rather than taking the tone personally.' },
+      { id: 'q14', axis: 'JP', dir: -1, text: 'Rigid routines and repetitive rules quickly drain my motivation; I work best in flexible bursts of curiosity.' },
+      { id: 'q15', axis: 'AT', dir: 1, text: 'Under pressure, I generally stay composed and trust my ability to figure things out.' },
+      // Page 4
+      { id: 'q16', axis: 'EI', dir: 1, text: 'I tend to think out loud and clarify my ideas by talking them through with others.' },
+      { id: 'q17', axis: 'NS', dir: -1, text: 'I trust proven methods and practical experience more than untested ideas.' },
+      { id: 'q18', axis: 'TF', dir: -1, text: 'I find it natural to prioritize warmth, tact, and emotional harmony even when a blunt truth might be faster.' },
+      { id: 'q19', axis: 'JP', dir: 1, text: 'I like settling decisions quickly so I can close the loop and move forward with certainty.' },
+      { id: 'q20', axis: 'AT', dir: -1, text: 'My confidence fluctuates noticeably depending on recent feedback or setbacks.' }
+    ];
+
+    const LIKERT_SCALE = [
+      { val: -2, label: 'Strongly Disagree', size: 'w-8 h-8 sm:w-9 sm:h-9' },
+      { val: -1, label: 'Disagree', size: 'w-7 h-7 sm:w-8 sm:h-8' },
+      { val: 0, label: 'Neutral', size: 'w-6 h-6 sm:w-7 sm:h-7' },
+      { val: 1, label: 'Agree', size: 'w-7 h-7 sm:w-8 sm:h-8' },
+      { val: 2, label: 'Strongly Agree', size: 'w-8 h-8 sm:w-9 sm:h-9' }
+    ];
+
+    function renderPersonalityQuiz() {
+      const container = document.getElementById('personalityQuizQuestions');
+      if (!container) return;
+
+      const perPage = 5;
+      const totalPages = Math.ceil(PERSONALITY_QUIZ.length / perPage);
+      const start = state.quizPage * perPage;
+      const pageItems = PERSONALITY_QUIZ.slice(start, start + perPage);
+
+      container.innerHTML = pageItems.map((q, idx) => {
+        const qNum = start + idx + 1;
+        const chosen = state.quizAnswers[q.id];
+        return `
+          <div class="rounded-xl bg-cosmic/65 border border-goldLight/20 p-3.5 sm:p-4 space-y-3">
+            <p class="text-xs sm:text-sm font-medium text-whiteGold leading-snug">
+              <span class="text-goldBright mr-1.5">${qNum}.</span>${q.text}
+            </p>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-purple-300/90 font-medium w-16 sm:w-20">Disagree</span>
+              <div class="flex items-center justify-center gap-2 sm:gap-3.5 flex-1">
+                ${LIKERT_SCALE.map((opt) => {
+                  const isSelected = chosen === opt.val;
+                  const ringClass = opt.val < 0
+                    ? (isSelected ? 'bg-purple-500 border-purple-200 text-white shadow-gold-glow scale-110' : 'border-purple-400/60 hover:border-purple-300 bg-midnight/70 text-purple-200')
+                    : opt.val > 0
+                      ? (isSelected ? 'bg-goldBright border-whiteGold text-navyDeep shadow-gold-glow scale-110' : 'border-goldBright/60 hover:border-whiteGold bg-midnight/70 text-goldLight')
+                      : (isSelected ? 'bg-ivoryMuted border-whiteGold text-navyDeep scale-110' : 'border-ivoryMuted/45 hover:border-ivoryMuted bg-midnight/70 text-ivoryMuted');
+                  return `
+                    <button
+                      type="button"
+                      title="${opt.label}"
+                      aria-label="${opt.label}"
+                      onclick="selectQuizAnswer('${q.id}', ${opt.val})"
+                      class="${opt.size} rounded-full border-2 flex items-center justify-center text-[10px] font-bold transition-all cursor-pointer ${ringClass}"
+                    >
+                      ${isSelected ? '✓' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-goldBright/90 font-medium w-16 sm:w-20 text-right">Agree</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const pct = Math.round((answeredCount / PERSONALITY_QUIZ.length) * 100);
+
+      document.getElementById('quizPageLabel').textContent = `Part ${state.quizPage + 1} of ${totalPages}`;
+      document.getElementById('quizProgressLabel').textContent = `${answeredCount} of ${PERSONALITY_QUIZ.length} answered`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+      document.getElementById('quizPrevBtn').disabled = state.quizPage === 0;
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      const finishBtn = document.getElementById('completeQuizBtn');
+      if (state.quizPage === totalPages - 1) {
+        nextBtn?.classList.add('hidden');
+        finishBtn?.classList.remove('hidden');
+        if (finishBtn) finishBtn.disabled = answeredCount < PERSONALITY_QUIZ.length;
+      } else {
+        nextBtn?.classList.remove('hidden');
+        finishBtn?.classList.add('hidden');
+      }
+    }
+
+    function changeQuizPage(delta) {
+      const totalPages = Math.ceil(PERSONALITY_QUIZ.length / 5);
+      const next = state.quizPage + delta;
+      if (next < 0 || next >= totalPages) return;
+      state.quizPage = next;
+      renderPersonalityQuiz();
+    }
+
+    function togglePersonalityQuiz() {
+      const box = document.getElementById('personalityQuizContainer');
+      const btn = document.getElementById('toggleQuizBtn');
+      if (!box) return;
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        renderPersonalityQuiz();
+        if (btn) btn.textContent = 'Hide Test';
+      } else {
+        box.classList.add('hidden');
+        if (btn) btn.textContent = state.personality ? 'Retake Test' : 'Take 20-Item Test';
+      }
+    }
+
+    function selectQuizAnswer(qId, val) {
+      state.quizAnswers[qId] = val;
+      renderPersonalityQuiz();
+    }
+
+    function completePersonalityQuiz() {
+      const scores = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const maxPerAxis = 8;
+
+      PERSONALITY_QUIZ.forEach((q) => {
+        const raw = state.quizAnswers[q.id] ?? 0;
+        scores[q.axis] += raw * q.dir;
+      });
+
+      const toTrait = (score, leftCode, leftName, rightCode, rightName) => {
+        const leftPct = Math.round(50 + (score / maxPerAxis) * 45);
+        const clampedLeft = Math.max(5, Math.min(95, leftPct));
+        const isLeft = score >= 0;
+        const winnerPct = isLeft ? Math.max(51, clampedLeft) : Math.max(51, 100 - clampedLeft);
+        return {
+          code: isLeft ? leftCode : rightCode,
+          winner: isLeft ? leftName : rightName,
+          pct: winnerPct,
+          leftName,
+          rightName,
+          leftPct: clampedLeft
+        };
+      };
+
+      const traits = {
+        energy: toTrait(scores.EI, 'E', 'Extraverted', 'I', 'Introverted'),
+        mind: toTrait(scores.NS, 'N', 'Intuitive', 'S', 'Observant'),
+        nature: toTrait(scores.TF, 'T', 'Thinking', 'F', 'Feeling'),
+        tactics: toTrait(scores.JP, 'J', 'Judging', 'P', 'Prospecting'),
+        identity: toTrait(scores.AT, 'A', 'Assertive', 'T', 'Turbulent')
+      };
+
+      const baseCode = `${traits.energy.code}${traits.mind.code}${traits.nature.code}${traits.tactics.code}`;
+      const fullCode = `${baseCode}-${traits.identity.code}`;
+      applyPersonalityType(baseCode, fullCode, traits);
+
+      document.getElementById('personalityQuizContainer')?.classList.add('hidden');
+      const btn = document.getElementById('toggleQuizBtn');
+      if (btn) btn.textContent = 'Retake Test';
+      showToast(`Personality calculated: ${fullCode} — ${PERSONALITY_TYPES[baseCode].title} ✦`);
+    }
+
+    function handleManualPersonalitySelect(code) {
+      if (!code) {
+        clearPersonality();
+        return;
+      }
+      applyPersonalityType(code, code, null);
+      document.getElementById('personalityQuizContainer')?.classList.add('hidden');
+      const btn = document.getElementById('toggleQuizBtn');
+      if (btn) btn.textContent = 'Take 20-Item Test';
+    }
+
+    function applyPersonalityType(baseCode, displayCode, traits) {
+      const info = PERSONALITY_TYPES[baseCode];
+      if (!info) return;
+      const fullCode = displayCode || baseCode;
+      const traitSummary = traits
+        ? `${traits.energy.pct}% ${traits.energy.winner}, ${traits.mind.pct}% ${traits.mind.winner}, ${traits.nature.pct}% ${traits.nature.winner}, ${traits.tactics.pct}% ${traits.tactics.winner}, ${traits.identity.pct}% ${traits.identity.winner}`
+        : null;
+
+      state.personality = { code: fullCode, baseCode, ...info, traits, traitSummary };
+
+      const sel = document.getElementById('personalityQuickSelect');
+      if (sel) sel.value = baseCode;
+
+      document.getElementById('personalityResultCode').textContent = fullCode;
+      document.getElementById('personalityResultTitle').textContent = info.title;
+      document.getElementById('personalityResultDesc').textContent = info.desc;
+
+      const barsEl = document.getElementById('personalityTraitBars');
+      if (barsEl) {
+        if (traits) {
+          const axes = [traits.energy, traits.mind, traits.nature, traits.tactics, traits.identity];
+          barsEl.innerHTML = axes.map((t) => `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="${t.winner === t.leftName ? 'text-goldBright font-semibold' : 'text-ivoryMuted/70'}">${t.leftName}</span>
+                <span class="text-whiteGold font-semibold">${t.pct}% ${t.winner}</span>
+                <span class="${t.winner === t.rightName ? 'text-goldBright font-semibold' : 'text-ivoryMuted/70'}">${t.rightName}</span>
+              </div>
+              <div class="relative w-full h-1.5 rounded-full bg-midnight/90 border border-goldLight/15 overflow-hidden">
+                <div class="absolute top-0 bottom-0 left-1/2 w-px bg-goldLight/30"></div>
+                <div class="h-full bg-gradient-to-r from-cosmicLight via-gold to-goldBright rounded-full" style="width: ${t.leftPct}%;"></div>
+              </div>
+            </div>
+          `).join('');
+          barsEl.classList.remove('hidden');
+        } else {
+          barsEl.innerHTML = '';
+          barsEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('personalityResultCard')?.classList.remove('hidden');
+    }
+
+    function clearPersonality() {
+      state.personality = null;
+      state.quizAnswers = {};
+      state.quizPage = 0;
+      const sel = document.getElementById('personalityQuickSelect');
+      if (sel) sel.value = '';
+      document.getElementById('personalityResultCard')?.classList.add('hidden');
+      const btn = document.getElementById('toggleQuizBtn');
+      if (btn) btn.textContent = 'Take 20-Item Test';
+      renderPersonalityQuiz();
+    }
+
+    // =========================================================================
+    // 5. 38-CARD SACRED TAROT DECK & PHYSICAL SHUFFLE ANIMATION
+    // =========================================================================
+    const TAROT_DECK = [
+      { id: 0, roman: '0', name: 'The Fool', icon: '✦', keywords: 'New beginnings, leap of faith, innocence, spontaneity' },
+      { id: 1, roman: 'I', name: 'The Magician', icon: '∞', keywords: 'Manifestation, willpower, skill, focused intention' },
+      { id: 2, roman: 'II', name: 'The High Priestess', icon: '☽', keywords: 'Intuition, sacred knowledge, inner stillness, mystery' },
+      { id: 3, roman: 'III', name: 'The Empress', icon: '♀', keywords: 'Abundance, creativity, nurturing, fertility' },
+      { id: 4, roman: 'IV', name: 'The Emperor', icon: '♛', keywords: 'Authority, structure, stability, disciplined leadership' },
+      { id: 5, roman: 'V', name: 'The Hierophant', icon: '☥', keywords: 'Tradition, spiritual wisdom, mentorship, Dharma' },
+      { id: 6, roman: 'VI', name: 'The Lovers', icon: '♡', keywords: 'Alignment, heartfelt choice, harmony, union' },
+      { id: 7, roman: 'VII', name: 'The Chariot', icon: '⚔', keywords: 'Determination, triumph, self-mastery, forward momentum' },
+      { id: 8, roman: 'VIII', name: 'Strength', icon: '☀', keywords: 'Inner courage, compassion, calm resilience, patience' },
+      { id: 9, roman: 'IX', name: 'The Hermit', icon: '✧', keywords: 'Soul-searching, solitude, inner lantern, contemplation' },
+      { id: 10, roman: 'X', name: 'Wheel of Fortune', icon: '☸', keywords: 'Destiny, cycles of Karma, turning point, synchronicity' },
+      { id: 11, roman: 'XI', name: 'Justice', icon: '⚖', keywords: 'Truth, fairness, karmic balance, clear accountability' },
+      { id: 12, roman: 'XII', name: 'The Hanged Man', icon: '⧖', keywords: 'New perspective, surrender, pause, quiet illumination' },
+      { id: 13, roman: 'XIII', name: 'Death', icon: '◈', keywords: 'Profound transformation, closing a chapter, rebirth' },
+      { id: 14, roman: 'XIV', name: 'Temperance', icon: '△', keywords: 'Equanimity, alchemy, moderation, inner synthesis' },
+      { id: 15, roman: 'XV', name: 'The Devil', icon: '⛓', keywords: 'Attachment, illusion, shadow patterns, reclaiming freedom' },
+      { id: 16, roman: 'XVI', name: 'The Tower', icon: '⚡', keywords: 'Sudden awakening, breaking false walls, truth revealed' },
+      { id: 17, roman: 'XVII', name: 'The Star', icon: '★', keywords: 'Hope, cosmic renewal, serenity, guiding inspiration' },
+      { id: 18, roman: 'XVIII', name: 'The Moon', icon: '☾', keywords: 'Subconscious tides, dreams, navigating uncertainty' },
+      { id: 19, roman: 'XIX', name: 'The Sun', icon: '☼', keywords: 'Joy, vitality, radiant clarity, authentic success' },
+      { id: 20, roman: 'XX', name: 'Judgement', icon: '❖', keywords: 'Spiritual calling, awakening, release of the past' },
+      { id: 21, roman: 'XXI', name: 'The World', icon: '◎', keywords: 'Completion, wholeness, mastery, cosmic fulfillment' },
+      { id: 22, roman: 'I', name: 'Ace of Wands', icon: '🔥', keywords: 'Creative spark, bold inspiration, fresh passion' },
+      { id: 23, roman: 'III', name: 'Three of Wands', icon: '⛵', keywords: 'Expansion, foresight, horizons opening' },
+      { id: 24, roman: 'VI', name: 'Six of Wands', icon: '🏆', keywords: 'Recognition, earned victory, quiet confidence' },
+      { id: 25, roman: 'I', name: 'Ace of Cups', icon: '💧', keywords: 'Emotional renewal, open heart, spiritual grace' },
+      { id: 26, roman: 'II', name: 'Two of Cups', icon: '🤝', keywords: 'Mutual respect, soulful connection, harmony' },
+      { id: 27, roman: 'IX', name: 'Nine of Cups', icon: '✨', keywords: 'Contentment, gratitude, heartfelt fulfillment' },
+      { id: 28, roman: 'I', name: 'Ace of Swords', icon: '🗡', keywords: 'Breakthrough clarity, sharp truth, mental power' },
+      { id: 29, roman: 'VI', name: 'Six of Swords', icon: '🌊', keywords: 'Transition to calmer waters, healing movement' },
+      { id: 30, roman: '★', name: 'Queen of Swords', icon: '♕', keywords: 'Clear boundaries, honest perception, independent wisdom' },
+      { id: 31, roman: 'I', name: 'Ace of Pentacles', icon: '🪙', keywords: 'Tangible opportunity, prosperity, grounded seed' },
+      { id: 32, roman: 'III', name: 'Three of Pentacles', icon: '🏛', keywords: 'Craftsmanship, collaboration, steady mastery' },
+      { id: 33, roman: 'VIII', name: 'Eight of Pentacles', icon: '⚙', keywords: 'Dedication, skill refinement, Nishkama Karma in craft' },
+      { id: 34, roman: 'IX', name: 'Nine of Pentacles', icon: '🌿', keywords: 'Self-reliance, abundance, peaceful independence' },
+      { id: 35, roman: 'X', name: 'Ten of Pentacles', icon: '🏰', keywords: 'Lasting legacy, stability, ancestral harmony' },
+      { id: 36, roman: '★', name: 'Knight of Wands', icon: '☄', keywords: 'Courageous pursuit, energetic momentum, adventure' },
+      { id: 37, roman: '★', name: 'King of Cups', icon: '🔱', keywords: 'Emotional mastery, calm compassion, wise counsel' }
+    ];
+
+    const GITA_FALLBACKS = [
+      {
+        verse: 'Bhagavad Gita 2.47',
+        sanskrit: 'Karmanye vadhikaraste ma phaleshu kadachana | Ma karmaphalaheturbhurma te sangostvakarmani ||',
+        translation: 'You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results, nor be attached to inaction.',
+        philosophy: 'Nishkama Karma • Dedicated Action Without Anxiety',
+        application: 'Channel your focus into doing the next concrete step with excellence while releasing anxious attachment to how quickly results appear.'
+      },
+      {
+        verse: 'Bhagavad Gita 6.5',
+        sanskrit: 'Uddhared atmanatmanam natmanam avasadayet | Atmaiva hy atmano bandhur atmaiva ripur atmanah ||',
+        translation: 'One must elevate oneself by one’s own mind, and not degrade oneself. The mind is the friend of the conditioned soul, and its enemy as well.',
+        philosophy: 'Atma-Samyama Yoga • Self-Mastery & Inner Clarity',
+        application: 'Treat your thoughts as an ally by pausing before reacting, questioning self-doubt objectively, and grounding yourself in calm self-respect.'
+      },
+      {
+        verse: 'Bhagavad Gita 2.48',
+        sanskrit: 'Yogasthah kuru karmani sangam tyaktva dhananjaya | Siddhy-asiddhyoh samo bhutva samatvam yoga uchyate ||',
+        translation: 'Perform your duty equipoised, abandoning all attachment to success or failure. Such equanimity is called Yoga.',
+        philosophy: 'Samatvam • Balance in Every Crossroads',
+        application: 'Approach this decision from steady inner balance rather than fear or urgency, trusting that clarity grows when the mind is calm.'
+      }
+    ];
+
+    function selectSpread(count) {
+      state.spreadCount = count;
+      const b3 = document.getElementById('spreadBtn3');
+      const b1 = document.getElementById('spreadBtn1');
+      if (count === 3) {
+        b3.className = 'text-left p-4 rounded-xl border-2 border-goldBright bg-cosmicMid/75 transition cursor-pointer';
+        b1.className = 'text-left p-4 rounded-xl border border-goldLight/20 bg-midnight/60 hover:border-goldLight/50 transition cursor-pointer';
+      } else {
+        b1.className = 'text-left p-4 rounded-xl border-2 border-goldBright bg-cosmicMid/75 transition cursor-pointer';
+        b3.className = 'text-left p-4 rounded-xl border border-goldLight/20 bg-midnight/60 hover:border-goldLight/50 transition cursor-pointer';
+      }
+    }
+
+    function fillSampleQuestion(q) {
+      const el = document.getElementById('seekerQuestion');
+      if (el) {
+        el.value = q;
+        el.focus();
+      }
+    }
+
+    function goToStep(stepNum) {
+      document.getElementById('step1Section')?.classList.toggle('hidden', stepNum !== 1);
+      document.getElementById('step2Section')?.classList.toggle('hidden', stepNum !== 2);
+      document.getElementById('step3Section')?.classList.toggle('hidden', stepNum !== 3);
+      document.getElementById('loadingSection')?.classList.add('hidden');
+      document.getElementById('navNewReadingBtn')?.classList.toggle('hidden', stepNum === 1);
+
+      const pills = [1, 2, 3].map((n) => document.getElementById(`stepPill${n}`));
+      pills.forEach((pill, i) => {
+        if (!pill) return;
+        const active = (i + 1) === stepNum;
+        pill.className = active
+          ? 'flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldBright/70 bg-cosmicMid/85 text-whiteGold font-medium transition cursor-pointer'
+          : 'flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-goldLight/20 bg-midnight/60 text-ivoryMuted transition cursor-pointer';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function proceedToTarotDeck() {
+      const name = document.getElementById('seekerName')?.value.trim() || '';
+      const birthDate = document.getElementById('birthDate')?.value || '';
+      const birthPlace = document.getElementById('birthPlace')?.value.trim() || '';
+      const question = document.getElementById('seekerQuestion')?.value.trim() || '';
+
+      if (!birthDate) {
+        showToast('Please enter your Date of Birth first.');
+        document.getElementById('birthDate')?.focus();
+        return;
+      }
+      if (!birthPlace) {
+        showToast('Please enter your Place of Birth.');
+        document.getElementById('birthPlace')?.focus();
+        return;
+      }
+      if (!question) {
+        showToast('Please ask a question for BhumiKaraan.');
+        document.getElementById('seekerQuestion')?.focus();
+        return;
+      }
+
+      state.name = name;
+      state.question = question;
+      updateLiveAstrology();
+
+      document.getElementById('drawInstructionTitle').textContent =
+        state.spreadCount === 3 ? 'DRAW 3 CARDS FROM THE COSMIC DECK' : 'DRAW 1 CARD FROM THE COSMIC DECK';
+      document.getElementById('drawQuestionDisplay').textContent = `“${state.question}”`;
+
+      prepareTarotDeck();
+      goToStep(2);
+    }
+
+    function prepareTarotDeck() {
+      state.drawnCards = [];
+      const pool = [...TAROT_DECK].sort(() => Math.random() - 0.5).slice(0, 12);
+      state.shuffledDeck = pool.map((card) => ({
+        ...card,
+        isReversed: Math.random() < 0.28,
+        picked: false
+      }));
+      renderSelectedSlots();
+      renderTarotGrid();
+    }
+
+    function getSpreadPositions() {
+      return state.spreadCount === 3
+        ? ['Past / Karma', 'Present / Dharma', 'Future / Path']
+        : ['Sacred Insight'];
+    }
+
+    function renderSelectedSlots() {
+      const container = document.getElementById('selectedSlotsGrid');
+      const positions = getSpreadPositions();
+      container.className = state.spreadCount === 3
+        ? 'grid grid-cols-1 sm:grid-cols-3 gap-3'
+        : 'grid grid-cols-1 max-w-sm mx-auto gap-3';
+
+      container.innerHTML = positions.map((pos, idx) => {
+        const card = state.drawnCards[idx];
+        return `
+          <div class="rounded-xl p-3.5 text-center border ${card ? 'border-goldBright/75 bg-cosmicMid/75 shadow-gold-glow' : 'border-dashed border-goldLight/25 bg-midnight/60'} transition">
+            <div class="text-[10px] uppercase tracking-widest text-goldBright/85 font-semibold">${pos}</div>
+            ${card ? `
+              <div class="font-serif text-sm font-bold text-whiteGold mt-1">${card.name.toUpperCase()}</div>
+              <div class="text-[11px] ${card.isReversed ? 'text-purple-300' : 'text-goldLight'} mt-0.5">${card.isReversed ? 'Reversed' : 'Upright'}</div>
+            ` : `
+              <div class="text-xs text-ivoryMuted/60 mt-1.5">Awaiting Card ${idx + 1}</div>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('drawCounterLabel').textContent = `${state.drawnCards.length} / ${state.spreadCount} Selected`;
+      document.getElementById('revealReadingBar')?.classList.toggle('hidden', state.drawnCards.length < state.spreadCount);
+    }
+
+    function renderTarotGrid() {
+      const grid = document.getElementById('tarotDeckGrid');
+      if (!grid) return;
+
+      grid.innerHTML = state.shuffledDeck.map((card, idx) => `
+        <button
+          type="button"
+          id="tarotCard_${idx}"
+          onclick="pickTarotCard(${idx})"
+          aria-label="Tarot Card ${idx + 1}"
+          class="tarot-scene w-full text-left cursor-pointer ${card.picked ? 'is-flipped' : ''}"
+        >
+          <div class="tarot-card-inner">
+            <!-- Gilded Card Back -->
+            <div class="tarot-face tarot-back p-2 flex flex-col items-center justify-between">
+              <div class="w-full h-full rounded-lg border border-goldBright/45 p-1.5 flex flex-col items-center justify-between relative">
+                <div class="w-full flex justify-between text-[9px] text-goldBright/80"><span>✦</span><span>✦</span></div>
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-goldBright/90" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="30" cy="30" r="22" stroke-opacity="0.65" />
+                  <polygon points="30,6 36,24 54,30 36,36 30,54 24,36 6,30 24,24" fill="rgba(245,197,66,0.16)" />
+                  <circle cx="30" cy="30" r="5" fill="#F5C542" fill-opacity="0.85" />
+                </svg>
+                <div class="text-[8px] sm:text-[9px] font-serif tracking-[0.18em] text-goldLight/90 uppercase">BhumiKaraan</div>
+                <div class="w-full flex justify-between text-[9px] text-goldBright/80"><span>☾</span><span>☽</span></div>
+              </div>
+            </div>
+
+            <!-- Gilded Card Front -->
+            <div class="tarot-face tarot-front p-2 flex flex-col items-center justify-between text-center">
+              <div class="w-full h-full rounded-lg border border-goldBright/50 p-2 flex flex-col items-center justify-between">
+                <span class="text-[10px] font-serif text-goldBright">${card.roman}</span>
+                <div class="text-2xl sm:text-3xl ${card.isReversed ? 'rotate-180' : ''} transition-transform">${card.icon}</div>
+                <div class="space-y-0.5">
+                  <div class="font-serif text-[10px] sm:text-xs font-bold text-whiteGold leading-tight uppercase">${card.name}</div>
+                  <div class="text-[9px] ${card.isReversed ? 'text-purple-300' : 'text-goldBright'}">${card.isReversed ? 'Reversed' : 'Upright'}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function pickTarotCard(idx) {
+      const card = state.shuffledDeck[idx];
+      if (!card || card.picked) return;
+      if (state.drawnCards.length >= state.spreadCount) {
+        showToast(`You have already selected ${state.spreadCount} card${state.spreadCount > 1 ? 's' : ''}. Click Reveal Reading!`);
+        return;
+      }
+
+      card.picked = true;
+      const positions = getSpreadPositions();
+      const position = positions[state.drawnCards.length];
+      state.drawnCards.push({ ...card, position });
+
+      document.getElementById(`tarotCard_${idx}`)?.classList.add('is-flipped');
+      renderSelectedSlots();
+    }
+
+    function shuffleVisualDeck() {
+      const btn = document.getElementById('shuffleDeckBtn');
+      const grid = document.getElementById('tarotDeckGrid');
+      if (!grid || btn?.disabled) return;
+
+      btn.disabled = true;
+      btn.textContent = '✦ Shuffling...';
+
+      const cards = Array.from(grid.querySelectorAll('.tarot-scene'));
+      const gridRect = grid.getBoundingClientRect();
+      const centerX = gridRect.left + gridRect.width / 2;
+      const centerY = gridRect.top + gridRect.height / 2;
+
+      // Phase 1: Gather all cards to center stack
+      cards.forEach((el, i) => {
+        el.classList.remove('is-flipped');
+        const r = el.getBoundingClientRect();
+        const dx = centerX - (r.left + r.width / 2);
+        const dy = centerY - (r.top + r.height / 2);
+        el.style.setProperty('--gx', `${dx}px`);
+        el.style.setProperty('--gy', `${dy}px`);
+        el.style.setProperty('--rx', `${i % 2 === 0 ? 18 : -18}px`);
+        el.style.setProperty('--rrot', `${i % 2 === 0 ? 7 : -7}deg`);
+        el.classList.add('shuffling-gather');
+        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${(i - 6) * 1.8}deg)`;
+      });
+
+      // Phase 2: Riffle
+      setTimeout(() => {
+        cards.forEach((el) => el.classList.add('shuffling-riffle'));
+      }, 360);
+
+      // Phase 3: Deal fresh cards
+      setTimeout(() => {
+        prepareTarotDeck();
+        btn.disabled = false;
+        btn.textContent = '✦ Shuffle Deck';
+        showToast('Sacred deck shuffled & freshly dealt ✦');
+      }, 1180);
+    }
+
+    // =========================================================================
+    // 6. GEMINI AI SYNTHESIS & CONTEXT-AWARE FOLLOW-UP ORACLE
+    // =========================================================================
+    // Flip PRODUCTION_MODE to true after deploying to Vercel with your /api folder
+    // and adding <script src="https://checkout.razorpay.com/v1/checkout.js"></script> in <head>.
+    const APP_CONFIG = {
+      PRODUCTION_MODE: false,
+      ORACLE_ENDPOINT: '/api/oracle',
+      CREATE_ORDER_ENDPOINT: '/api/create-order',
+      VERIFY_PAYMENT_ENDPOINT: '/api/verify-payment',
+      RAZORPAY_KEY_ID: '' // Set your live Razorpay Key ID (rzp_live_...) when deploying
+    };
+
+    const apiKey = ""; // Injected automatically by the runtime preview
+
+    async function callGeminiAPI(prompt, systemInstruction, expectJson = false) {
+      const delays = [800, 1600, 3200];
+
+      // Production Mode: Route through your secure Vercel serverless function (/api/oracle)
+      if (APP_CONFIG.PRODUCTION_MODE) {
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const res = await fetch(APP_CONFIG.ORACLE_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ prompt, systemInstruction, expectJson })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (data?.text) return data.text;
+          } catch (err) {
+            if (attempt < delays.length) {
+              await new Promise((r) => setTimeout(r, delays[attempt]));
+            } else {
+              return null;
+            }
+          }
+        }
+        return null;
+      }
+
+      // Preview Mode: Direct Gemini API call
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+      if (expectJson) {
+        payload.generationConfig = { responseMimeType: 'application/json' };
+      }
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise((r) => setTimeout(r, delays[attempt]));
+          } else {
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
+    function buildOfflineReadingFallback() {
+      const a = state.astrology;
+      const p = state.personality;
+      const gita = GITA_FALLBACKS[Math.floor(Math.random() * GITA_FALLBACKS.length)];
+
+      return {
+        astrologySynthesis: `Your ${a.western.name} Western Sun and ${a.vedic.name} Vedic Surya Rashi combine with your ${a.moon.name} Chandra Rashi in ${a.nakshatra.name} Nakshatra (Pada ${a.nakshatra.pada})${a.lagna ? ` and ${a.lagna.name} Lagna` : ''}. Paired with your Egyptian ${a.egyptian.name} archetype, Greek patron ${a.greek.deity}, Chinese ${a.chinese.polarity} ${a.chinese.fullName}${p ? `, and ${p.code} (${p.title}) personality` : ''}, your chart directly addresses “${state.question}”: you thrive when you balance sharp inner discernment with calm, steady action rather than external pressure.`,
+        cardReadings: state.drawnCards.map((c) => ({
+          position: c.position,
+          cardName: c.name,
+          orientation: c.isReversed ? 'Reversed' : 'Upright',
+          interpretation: `In the ${c.position} position, ${c.name} (${c.isReversed ? 'Reversed' : 'Upright'}) highlights ${c.keywords.toLowerCase()}. Directly answering your question, this card invites you to align your ${a.moon.name} Moon intuition with practical clarity and release hesitation.`
+        })),
+        gita,
+        reflections: [
+          `Honor your ${a.nakshatra.name} Nakshatra and ${a.western.name} Sun by dedicating 15 minutes today to quiet, distraction-free clarity on your next step.`,
+          `Notice where ${state.drawnCards[0]?.name || 'your lead card'} asks you to release perfectionism and act from steady inner truth.`,
+          `Apply ${gita.verse} this week by focusing purely on the quality of your effort while letting go of anxious attachment to the outcome.`
+        ],
+        closingBlessing: `May your ${a.vedic.name} Surya, ${a.moon.name} Chandra, and the timeless light of Shri Krishna guide your path with clarity and grace.`
+      };
+    }
+
+    async function generateFullReading() {
+      if (!canAskQuestion()) {
+        openUpgradeModal();
+        return;
+      }
+
+      document.getElementById('step2Section')?.classList.add('hidden');
+      document.getElementById('loadingSection')?.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const a = state.astrology;
+      const cardsSummary = state.drawnCards
+        .map((c) => `${c.position}: ${c.name} (${c.isReversed ? 'Reversed' : 'Upright'}) [${c.keywords}]`)
+        .join('\n');
+
+      const systemPrompt = `You are BhumiKaraan, a deeply insightful, warm, and specific spiritual oracle combining Vedic Astrology (Lahiri Sidereal), Western Tropical Astrology, Egyptian Astrology, Greek Hellenistic Astrology, Chinese Zodiac, Psychometric Personality Type, Tarot, and authentic Bhagavad Gita wisdom.
+Return ONLY valid JSON with this exact schema:
+{
+  "astrologySynthesis": "3-5 rich sentences directly answering the seeker's exact question by weaving their Lagna, Moon/Nakshatra, Vedic & Western Sun, Egyptian, Greek, Chinese astrology, and Personality Type.",
+  "cardReadings": [
+    { "position": "string", "cardName": "string", "orientation": "Upright or Reversed", "interpretation": "3-4 specific sentences connecting this card directly to the seeker's question and chart." }
+  ],
+  "gita": {
+    "verse": "e.g., Bhagavad Gita 6.5",
+    "sanskrit": "Authentic Sanskrit transliteration of that verse",
+    "translation": "Clear English translation",
+    "philosophy": "Short philosophical theme title",
+    "application": "2-3 specific sentences applying this exact verse to the seeker's question."
+  },
+  "reflections": ["Actionable reflection 1", "Actionable reflection 2", "Actionable reflection 3"],
+  "closingBlessing": "1 uplifting poetic closing blessing referencing their chart."
+}`;
+
+      const userPrompt = `Seeker Name: ${state.name || 'Seeker'}
+Birth Details: ${state.birthDate} at ${state.unknownTime ? 'Unknown time' : state.birthTime} in ${state.birthPlace}
+Western Sun: ${a.western.name} (${a.western.degreeStr})
+Vedic Surya Rashi: ${a.vedic.name} (${a.vedic.degreeStr}, Lord: ${a.vedic.ruler})
+Chandra Rashi (Moon): ${a.moon.name} (${a.moon.degreeStr})
+Nakshatra: ${a.nakshatra.name} Pada ${a.nakshatra.pada} (Lord: ${a.nakshatra.lord})
+Lagna (Ascendant): ${a.lagna ? `${a.lagna.name} (${a.lagna.degreeStr}, Lord: ${a.lagna.ruler})` : 'Unknown'}
+Egyptian Astrology: ${a.egyptian.name} (${a.egyptian.trait})
+Greek Patron: ${a.greek.deity} (${a.greek.temperament} — ${a.greek.gift})
+Chinese Astrology: ${a.chinese.polarity} ${a.chinese.fullName} (${a.chinese.trait})
+Personality Type: ${state.personality ? `${state.personality.code} — ${state.personality.title}${state.personality.traitSummary ? ` (${state.personality.traitSummary})` : ''} — ${state.personality.desc}` : 'Not provided'}
+
+Seeker's Exact Question: "${state.question}"
+
+Drawn Tarot Cards:
+${cardsSummary}
+
+Give a deeply personalized, concrete, and directly responsive reading.`;
+
+      let reading = null;
+      const raw = await callGeminiAPI(userPrompt, systemPrompt, true);
+      if (raw) {
+        try {
+          reading = JSON.parse(raw);
+        } catch (e) {
+          reading = null;
+        }
+      }
+      if (!reading || !reading.gita || !Array.isArray(reading.cardReadings)) {
+        reading = buildOfflineReadingFallback();
+      }
+
+      consumeQuestionQuota();
+      state.lastReading = reading;
+      state.chatHistory = [];
+      state.currentReadingId = `bk_${Date.now()}`;
+      saveCurrentReadingToStorage(true);
+      renderReadingResult(reading);
+      goToStep(3);
+    }
+
+    function renderReadingResult(reading) {
+      const a = state.astrology;
+      const p = state.personality;
+
+      document.getElementById('readingHeadline').textContent = state.name
+        ? `${state.name.toUpperCase()}’S COSMIC & DHARMA READING`
+        : 'YOUR COSMIC & DHARMA READING';
+      document.getElementById('readingQuestionEcho').textContent = `“${state.question}”`;
+
+      // 8-Tile Astrology & Personality Dashboard
+      const tiles = [
+        { label: 'Western Sun', value: `${a.western.name} (${a.western.degreeStr})`, sub: `${a.western.element} • ${a.western.ruler}` },
+        { label: 'Vedic Surya Rashi', value: `${a.vedic.name} (${a.vedic.degreeStr})`, sub: a.vedic.ruler },
+        { label: 'Chandra & Nakshatra', value: `${a.moon.name} • ${a.nakshatra.name} P${a.nakshatra.pada}`, sub: `Lord: ${a.nakshatra.lord}` },
+        { label: 'Lagna (Ascendant)', value: a.lagna ? `${a.lagna.name} (${a.lagna.degreeStr})` : 'Time Unknown', sub: a.lagna ? a.lagna.ruler : 'Enter birth time' },
+        { label: 'Egyptian Sign', value: a.egyptian.name, sub: a.egyptian.trait },
+        { label: 'Greek Patron', value: a.greek.deity, sub: a.greek.temperament },
+        { label: 'Chinese Zodiac', value: `${a.chinese.polarity} ${a.chinese.fullName}`, sub: a.chinese.trait },
+        { label: 'Personality Type', value: p ? p.code : 'Not Taken', sub: p ? p.title : 'Optional 20-Item Test' }
+      ];
+
+      document.getElementById('readingAstroSummary').innerHTML = tiles.map((t) => `
+        <div class="rounded-xl bg-cosmic/65 border border-goldLight/15 p-3">
+          <div class="text-[10px] uppercase tracking-wider text-goldBright/85">${t.label}</div>
+          <div class="font-serif text-xs sm:text-sm font-bold text-whiteGold mt-0.5 uppercase">${t.value}</div>
+          <div class="text-[11px] text-ivoryMuted mt-0.5 line-clamp-2">${t.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('readingAstroSynthesis').textContent = reading.astrologySynthesis;
+
+      // Tarot Cards Unfolded
+      const tarotContainer = document.getElementById('readingTarotCards');
+      tarotContainer.className = state.spreadCount === 3
+        ? 'grid grid-cols-1 md:grid-cols-3 gap-4'
+        : 'grid grid-cols-1 max-w-xl mx-auto gap-4';
+
+      tarotContainer.innerHTML = reading.cardReadings.map((cr, idx) => {
+        const drawn = state.drawnCards[idx] || {};
+        const isRev = (cr.orientation || '').toLowerCase().includes('rev');
+        return `
+          <div class="rounded-xl bg-midnight/80 border border-goldBright/35 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2 border-b border-goldLight/15 pb-2.5">
+              <span class="text-[10px] uppercase tracking-widest text-goldBright font-semibold">${cr.position}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ${isRev ? 'bg-purple-500/25 text-purple-200 border border-purple-400/40' : 'bg-goldBright/20 text-goldBright border border-goldBright/40'}">${cr.orientation}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-cosmicMid border border-goldBright/45 flex items-center justify-center text-xl ${isRev ? 'rotate-180' : ''} shrink-0">${drawn.icon || '✦'}</div>
+              <div class="font-serif text-sm sm:text-base font-bold text-whiteGold uppercase">${cr.cardName}</div>
+            </div>
+            <p class="text-xs sm:text-sm text-ivoryMuted leading-relaxed">${cr.interpretation}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Bhagavad Gita Teaching
+      document.getElementById('gitaVerseBadge').textContent = reading.gita.verse;
+      document.getElementById('gitaSanskrit').textContent = reading.gita.sanskrit;
+      document.getElementById('gitaTranslation').textContent = `“${reading.gita.translation}”`;
+      document.getElementById('gitaPhilosophyTitle').textContent = reading.gita.philosophy;
+      document.getElementById('gitaApplication').textContent = reading.gita.application;
+
+      // Reflections & Blessing
+      document.getElementById('readingReflections').innerHTML = (reading.reflections || []).map((r) => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-goldBright mt-0.5">✦</span>
+          <span>${escapeHtml(r)}</span>
+        </li>
+      `).join('');
+      document.getElementById('readingBlessing').textContent = reading.closingBlessing || '';
+
+      // Initialize Follow-Up Chat Welcome Message + Restore Any Saved Chat History
+      const chatBox = document.getElementById('chatMessages');
+      chatBox.innerHTML = '';
+      appendChatMessage(
+        'oracle',
+        `Namaste ${state.name || 'Seeker'}. I have aligned your ${a.lagna ? `${a.lagna.name} Lagna, ` : ''}${a.moon.name} Moon (${a.nakshatra.name}), Egyptian ${a.egyptian.name}, Greek ${a.greek.deity}, Chinese ${a.chinese.fullName}${p ? `, and ${p.code} personality` : ''} with your Tarot spread. Ask any specific follow-up question—about timing, a particular card, your strengths, or your next step.`
+      );
+      if (Array.isArray(state.chatHistory) && state.chatHistory.length > 0) {
+        state.chatHistory.forEach((msg) => {
+          appendChatMessage(msg.role === 'user' ? 'user' : 'oracle', msg.text);
+        });
+      }
+    }
+
+    function appendChatMessage(role, text, isThinking = false) {
+      const chatBox = document.getElementById('chatMessages');
+      if (!chatBox) return null;
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+      const bubble = document.createElement('div');
+      bubble.className = role === 'user'
+        ? 'max-w-[85%] rounded-2xl rounded-br-sm px-4 py-2.5 bg-gradient-to-r from-cosmicLight to-cosmicMid border border-goldBright/40 text-xs sm:text-sm text-whiteGold'
+        : `max-w-[90%] rounded-2xl rounded-bl-sm px-4 py-3 bg-midnight/85 border border-goldLight/20 text-xs sm:text-sm ${isThinking ? 'text-goldLight animate-pulse' : 'text-ivoryMuted'} leading-relaxed whitespace-pre-line`;
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      chatBox.appendChild(wrap);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return bubble;
+    }
+
+    async function handleFollowUpSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('followUpInput');
+      const btn = document.getElementById('followUpSubmitBtn');
+      const q = input?.value.trim();
+      if (!q) return;
+
+      if (!canAskQuestion()) {
+        openUpgradeModal();
+        return;
+      }
+
+      input.value = '';
+      input.disabled = true;
+      btn.disabled = true;
+
+      appendChatMessage('user', q);
+      const thinkingBubble = appendChatMessage('oracle', '✦ Consulting your Kundali, Tarot & Gita wisdom...', true);
+
+      const a = state.astrology;
+      const cardsDetailed = state.drawnCards
+        .map((c) => `  • ${c.position}: ${c.name} (${c.isReversed ? 'Reversed' : 'Upright'}) — ${c.keywords}`)
+        .join('\n');
+
+      const sysPrompt = `You are BhumiKaraan, a wise, direct, and compassionate spiritual oracle answering a seeker's follow-up question after their Tarot, World Astrology, Personality & Bhagavad Gita reading.
+
+FULL SEEKER CONTEXT:
+- Name: ${state.name || 'Seeker'}
+- Original Question: "${state.question}"
+- Western Sun: ${a?.western?.name} (${a?.western?.degreeStr})
+- Vedic Surya Rashi: ${a?.vedic?.name} (${a?.vedic?.degreeStr})
+- Chandra Rashi (Moon): ${a?.moon?.name} (${a?.moon?.degreeStr})
+- Nakshatra: ${a?.nakshatra?.name} Pada ${a?.nakshatra?.pada} (Lord: ${a?.nakshatra?.lord})
+- Lagna (Ascendant): ${a?.lagna ? `${a.lagna.name} (${a.lagna.degreeStr}, Lord: ${a.lagna.ruler})` : 'Unknown'}
+- Egyptian Astrology: ${a?.egyptian?.name} (${a?.egyptian?.trait})
+- Greek Patron: ${a?.greek?.deity} (${a?.greek?.temperament} — ${a?.greek?.gift})
+- Chinese Zodiac: ${a?.chinese?.polarity} ${a?.chinese?.fullName} (${a?.chinese?.trait})
+- Personality Type: ${state.personality ? `${state.personality.code} — ${state.personality.title}${state.personality.traitSummary ? ` (${state.personality.traitSummary})` : ''}` : 'Not provided'}
+- Drawn Tarot Cards:
+${cardsDetailed}
+- Bhagavad Gita Teaching Given: ${state.lastReading?.gita?.verse} — "${state.lastReading?.gita?.translation}"
+
+Answer the follow-up question directly, clearly, and specifically in 4-6 well-structured sentences without vague filler.`;
+
+      const historyText = state.chatHistory
+        .slice(-6)
+        .map((m) => `${m.role === 'user' ? 'Seeker' : 'BhumiKaraan'}: ${m.text}`)
+        .join('\n');
+
+      const prompt = `${historyText ? `Previous conversation:\n${historyText}\n\n` : ''}Seeker's Follow-Up Question: "${q}"`;
+
+      let answer = await callGeminiAPI(prompt, sysPrompt, false);
+      if (!answer) {
+        const leadCard = state.drawnCards[0];
+        answer = `Regarding “${q}”, your ${a?.moon?.name || 'Vedic'} Chandra Rashi in ${a?.nakshatra?.name || 'your'} Nakshatra${state.personality ? ` and ${state.personality.code} nature` : ''} advise approaching this with calm discernment. ${leadCard ? `${leadCard.name} (${leadCard.isReversed ? 'Reversed' : 'Upright'}) reminds you to focus on ${leadCard.keywords.toLowerCase()}.` : ''} Hold steady to ${state.lastReading?.gita?.verse || 'Bhagavad Gita 2.47'}—take one clear, grounded step today without letting anxiety dictate your timing.`;
+      }
+
+      consumeQuestionQuota();
+      state.chatHistory.push({ role: 'user', text: q }, { role: 'oracle', text: answer });
+      saveCurrentReadingToStorage(true);
+
+      if (thinkingBubble) {
+        thinkingBubble.classList.remove('animate-pulse', 'text-goldLight');
+        thinkingBubble.classList.add('text-ivoryMuted');
+        thinkingBubble.textContent = answer;
+      }
+
+      input.disabled = false;
+      btn.disabled = false;
+      input.focus();
+      const chatBox = document.getElementById('chatMessages');
+      if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // =========================================================================
+    // 7. SAVE, ARCHIVE, COPY & DOWNLOAD READING + CHAT HISTORY
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSavedReadings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SAVED);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSavedReadings(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(list.slice(0, 25)));
+      } catch (e) {
+        showToast('Browser storage is full. Please delete older saved readings.');
+      }
+      updateSavedCountBadge();
+    }
+
+    function updateSavedCountBadge() {
+      const badge = document.getElementById('savedCountBadge');
+      if (badge) badge.textContent = String(getSavedReadings().length);
+    }
+
+    function buildCurrentRecord() {
+      return {
+        id: state.currentReadingId || `bk_${Date.now()}`,
+        savedAt: new Date().toISOString(),
+        name: state.name,
+        birthDate: state.birthDate,
+        birthTime: state.birthTime,
+        unknownTime: state.unknownTime,
+        birthPlace: state.birthPlace,
+        question: state.question,
+        spreadCount: state.spreadCount,
+        astrology: state.astrology,
+        personality: state.personality,
+        drawnCards: state.drawnCards,
+        lastReading: state.lastReading,
+        chatHistory: state.chatHistory
+      };
+    }
+
+    function saveCurrentReadingToStorage(silent = false) {
+      if (!state.lastReading || !state.astrology) return;
+      if (!state.currentReadingId) state.currentReadingId = `bk_${Date.now()}`;
+      const record = buildCurrentRecord();
+      const list = getSavedReadings();
+      const existingIdx = list.findIndex((item) => item.id === record.id);
+      if (existingIdx >= 0) {
+        list[existingIdx] = record;
+      } else {
+        list.unshift(record);
+      }
+      persistSavedReadings(list);
+
+      const indicator = document.getElementById('autoSavedIndicator');
+      if (indicator) {
+        indicator.textContent = state.chatHistory.length > 0
+          ? `✓ Saved (${Math.floor(state.chatHistory.length / 2)} Q&A)`
+          : '✓ Auto-Saved';
+      }
+      if (!silent) showToast('Reading & chat saved to your archive ✦');
+    }
+
+    function openSavedReadingsModal() {
+      renderSavedReadingsList();
+      document.getElementById('savedReadingsModal')?.classList.remove('hidden');
+    }
+
+    function closeSavedReadingsModal() {
+      document.getElementById('savedReadingsModal')?.classList.add('hidden');
+    }
+
+    function renderSavedReadingsList() {
+      const container = document.getElementById('savedReadingsList');
+      if (!container) return;
+      const list = getSavedReadings();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-2">
+            <div class="text-3xl opacity-60">📜</div>
+            <p class="text-sm text-whiteGold font-medium">No saved readings yet</p>
+            <p class="text-xs text-ivoryMuted">Complete a reading and it will be automatically archived here along with your follow-up Q&amp;A chat.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const dt = new Date(item.savedAt);
+        const dateLabel = isNaN(dt.getTime()) ? '' : dt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        const chatTurns = Math.floor((item.chatHistory?.length || 0) / 2);
+        const cardsLine = (item.drawnCards || []).map((c) => `${c.name}${c.isReversed ? ' (Rev)' : ''}`).join(' • ');
+        return `
+          <div class="rounded-xl bg-midnight/80 border border-goldLight/20 hover:border-goldBright/45 p-4 space-y-2.5 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] text-goldBright">
+                  <span class="font-semibold">${escapeHtml(item.name || 'Seeker')}</span>
+                  <span class="text-ivoryMuted/60">•</span>
+                  <span class="text-ivoryMuted">${escapeHtml(dateLabel)}</span>
+                  ${chatTurns > 0 ? `<span class="px-2 py-0.5 rounded-full bg-cosmicMid text-goldLight text-[10px]">${chatTurns} Follow-up${chatTurns > 1 ? 's' : ''}</span>` : ''}
+                </div>
+                <p class="text-sm font-medium text-whiteGold mt-1">“${escapeHtml(item.question)}”</p>
+                <p class="text-[11px] text-ivoryMuted mt-1 truncate">${escapeHtml(cardsLine)} ${item.lastReading?.gita?.verse ? `• ${escapeHtml(item.lastReading.gita.verse)}` : ''}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onclick="loadSavedReading('${escapeHtml(item.id)}')"
+                class="px-3 py-1.5 rounded-lg bg-cosmicMid hover:bg-cosmicLight border border-goldBright/45 text-xs font-semibold text-whiteGold transition cursor-pointer"
+              >
+                Open Reading
+              </button>
+              <button
+                type="button"
+                onclick="downloadReadingTxt('${escapeHtml(item.id)}')"
+                class="px-3 py-1.5 rounded-lg bg-navyDeep/80 hover:bg-cosmic border border-goldLight/25 text-xs text-goldLight transition cursor-pointer"
+              >
+                ⬇ Download .txt
+              </button>
+              <button
+                type="button"
+                onclick="deleteSavedReading('${escapeHtml(item.id)}')"
+                class="ml-auto px-2.5 py-1.5 rounded-lg border border-red-400/25 bg-red-950/30 hover:bg-red-900/40 text-xs text-red-300 transition cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadSavedReading(id) {
+      const record = getSavedReadings().find((item) => item.id === id);
+      if (!record) return;
+
+      state.currentReadingId = record.id;
+      state.name = record.name || '';
+      state.birthDate = record.birthDate || '';
+      state.birthTime = record.birthTime || '12:00';
+      state.unknownTime = !!record.unknownTime;
+      state.birthPlace = record.birthPlace || '';
+      state.question = record.question || '';
+      state.spreadCount = record.spreadCount || 3;
+      state.astrology = record.astrology;
+      state.personality = record.personality || null;
+      state.drawnCards = record.drawnCards || [];
+      state.lastReading = record.lastReading;
+      state.chatHistory = Array.isArray(record.chatHistory) ? [...record.chatHistory] : [];
+
+      renderReadingResult(state.lastReading);
+      const indicator = document.getElementById('autoSavedIndicator');
+      if (indicator) {
+        indicator.textContent = state.chatHistory.length > 0
+          ? `✓ Saved (${Math.floor(state.chatHistory.length / 2)} Q&A)`
+          : '✓ Auto-Saved';
+      }
+      closeSavedReadingsModal();
+      goToStep(3);
+      showToast('Restored saved reading & chat ✦');
+    }
+
+    function deleteSavedReading(id) {
+      const next = getSavedReadings().filter((item) => item.id !== id);
+      persistSavedReadings(next);
+      if (state.currentReadingId === id) state.currentReadingId = null;
+      renderSavedReadingsList();
+      showToast('Saved reading removed');
+    }
+
+    function buildPlainTextReport(record) {
+      const a = record.astrology;
+      const p = record.personality;
+      const r = record.lastReading;
+      const lines = [];
+
+      lines.push('====================================================================');
+      lines.push('             BHUMIKARAAN — COSMIC & BHAGAVAD GITA READING           ');
+      lines.push('====================================================================');
+      lines.push(`Date Generated : ${new Date(record.savedAt || Date.now()).toLocaleString()}`);
+      lines.push(`Seeker         : ${record.name || 'Seeker'}`);
+      lines.push(`Birth Details  : ${record.birthDate} | ${record.unknownTime ? 'Time Unknown' : record.birthTime} | ${record.birthPlace}`);
+      lines.push(`Question Asked : "${record.question}"`);
+      lines.push('');
+
+      if (a) {
+        lines.push('--- COSMIC KUNDALI & WORLD ASTROLOGY -------------------------------');
+        lines.push(`• Western (Tropical) Sun : ${a.western.name} (${a.western.degreeStr}) — ${a.western.element}, Ruler: ${a.western.ruler}`);
+        lines.push(`• Vedic Surya Rashi      : ${a.vedic.name} (${a.vedic.degreeStr}) — ${a.vedic.element}, Lord: ${a.vedic.ruler}`);
+        lines.push(`• Chandra Rashi (Moon)   : ${a.moon.name} (${a.moon.degreeStr})`);
+        lines.push(`• Nakshatra              : ${a.nakshatra.name} Pada ${a.nakshatra.pada} (Lord: ${a.nakshatra.lord})`);
+        lines.push(`• Lagna (Ascendant)      : ${a.lagna ? `${a.lagna.name} (${a.lagna.degreeStr}, Lord: ${a.lagna.ruler})` : 'Birth time unknown'}`);
+        lines.push(`• Egyptian Sign          : ${a.egyptian.name} — ${a.egyptian.trait}`);
+        lines.push(`• Greek Patron           : ${a.greek.deity} — ${a.greek.temperament}`);
+        lines.push(`• Chinese Zodiac         : ${a.chinese.polarity} ${a.chinese.fullName} — ${a.chinese.trait}`);
+        if (p) {
+          lines.push(`• Personality Type       : ${p.code} (${p.title})${p.traitSummary ? ` [${p.traitSummary}]` : ''}`);
+        }
+        lines.push('');
+      }
+
+      if (r) {
+        lines.push('--- COSMIC SYNTHESIS -----------------------------------------------');
+        lines.push(r.astrologySynthesis || '');
+        lines.push('');
+
+        lines.push('--- SACRED TAROT ARCANA UNFOLDED -----------------------------------');
+        (r.cardReadings || []).forEach((cr, i) => {
+          lines.push(`${i + 1}. [${cr.position}] ${cr.cardName} (${cr.orientation})`);
+          lines.push(`   ${cr.interpretation}`);
+          lines.push('');
+        });
+
+        if (r.gita) {
+          lines.push('--- SHRI KRISHNA • BHAGAVAD GITA TEACHING --------------------------');
+          lines.push(`Verse       : ${r.gita.verse}`);
+          lines.push(`Sanskrit    : ${r.gita.sanskrit}`);
+          lines.push(`Translation : "${r.gita.translation}"`);
+          lines.push(`Philosophy  : ${r.gita.philosophy}`);
+          lines.push(`Guidance    : ${r.gita.application}`);
+          lines.push('');
+        }
+
+        if (Array.isArray(r.reflections) && r.reflections.length > 0) {
+          lines.push('--- PRACTICAL DHARMA REFLECTIONS -----------------------------------');
+          r.reflections.forEach((ref, i) => lines.push(`${i + 1}. ${ref}`));
+          lines.push('');
+        }
+
+        if (r.closingBlessing) {
+          lines.push(`Closing Blessing: ${r.closingBlessing}`);
+          lines.push('');
+        }
+      }
+
+      if (Array.isArray(record.chatHistory) && record.chatHistory.length > 0) {
+        lines.push('--- FOLLOW-UP ORACLE CONVERSATION ----------------------------------');
+        record.chatHistory.forEach((msg) => {
+          lines.push(`${msg.role === 'user' ? (record.name || 'Seeker') : 'BhumiKaraan'}:`);
+          lines.push(msg.text);
+          lines.push('');
+        });
+      }
+
+      lines.push('====================================================================');
+      lines.push('BhumiKaraan • For spiritual reflection, self-inquiry & inspiration.');
+      lines.push('DISCLAIMER: AI-assisted spiritual & philosophical guidance only.');
+      lines.push('Not a substitute for medical, mental health, legal, or financial advice.');
+      lines.push('Crisis Support (India 24/7 Tele-MANAS): 14416 / 1-800-891-4416');
+      return lines.join('\n');
+    }
+// ... existing code ... -->
+    // =========================================================================
+    // 8. RAZORPAY KYC-READY LEGAL, DISCLAIMER & SAFETY POLICY MODALS
+    // =========================================================================
+    const LEGAL_DOCS = {
+      disclaimer: {
+        title: 'Disclaimers & Guidance Notes — BhumiKaraan',
+        html: `
+          <p><strong>1. Spiritual Reflection &amp; Philosophical Purpose:</strong> BhumiKaraan weaves together Vedic (Sidereal), Western (Tropical), Egyptian, Greek, and Chinese astrological symbolism, Tarot archetypes, psychometric personality frameworks, and Bhagavad Gita verses strictly for <em>self-reflection, mindfulness, philosophical inspiration, and entertainment</em>. Readings do not predict fixed future events.</p>
+          <p><strong>2. Not Professional Advice:</strong> Nothing generated on BhumiKaraan constitutes medical, psychiatric, psychological, legal, tax, investment, or financial advice. Always consult qualified licensed professionals before making critical health, legal, or financial decisions.</p>
+          <p><strong>3. Astronomical &amp; Calculation Notes:</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Vedic placements (Surya Rashi, Chandra Rashi, Nakshatra, and Lagna) are computed using the Lahiri Chitrapaksha Ayanamsa.</li>
+            <li>Exact <strong>Lagna (Ascendant)</strong> and Nakshatra Pada depend heavily on accurate birth time and city coordinates. If your city is not listed in our built-in coordinate index, an approximate regional reference is used.</li>
+            <li>Personality results reflect your self-reported responses to our 20-statement assessment and are meant for personal insight rather than clinical diagnosis.</li>
+          </ul>
+          <p><strong>4. AI-Assisted Synthesis Note:</strong> Readings and follow-up answers are synthesized using AI guided by traditional symbolism and Bhagavad Gita philosophy. Please read every message with personal discernment, common sense, and respect for your own free will.</p>
+        `
+      },
+      safety: {
+        title: 'Safety & Well-Being Policy — BhumiKaraan',
+        html: `
+          <p><strong>1. Empowering, Non-Fatalistic Guidance:</strong> BhumiKaraan is designed to encourage inner clarity, Dharma, and calm self-inquiry. We strictly reject fear-based predictions, superstition, "curse removals," "black magic remedies," or coercive upsells. Your choices and agency always remain in your hands.</p>
+          <p><strong>2. Responsible Use &amp; Age Guidance:</strong> BhumiKaraan is intended for users aged <strong>18 and above</strong> (or younger seekers with parental guidance). Spiritual tools work best as occasional moments of reflection—please avoid compulsive or repetitive readings during moments of high anxiety.</p>
+          <p><strong>3. Content &amp; Community Safety:</strong> To keep this space safe and respectful, please do not submit queries involving self-harm, violence, illegal acts, harassment, or personal identifying data of third parties without consent.</p>
+          <p><strong>4. Mental Health &amp; Crisis Support:</strong> If you or someone you know is feeling overwhelmed, hopeless, or in immediate crisis, please seek real-time human support right away:</p>
+          <div class="rounded-xl bg-midnight/85 border border-goldBright/35 p-3.5 space-y-1.5 text-whiteGold">
+            <div><strong>India — Tele-MANAS (24/7 Govt. Mental Health Helpline):</strong> 14416 or 1-800-891-4416</div>
+            <div><strong>India — KIRAN Mental Health Helpline:</strong> 1800-599-0019</div>
+            <div><strong>India — Emergency Services:</strong> 112</div>
+            <div><strong>International Helplines:</strong> Visit <em>findahelpline.com</em> for free, confidential support in your country.</div>
+          </div>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy — BhumiKaraan',
+// ... existing code ... -->
